@@ -1,267 +1,895 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hadi Academy | Russian</title>
+
+<title>HADI | Russian Academy</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-:root{--bg:#f8fafc;--card:#fff;--pri:#6366f1;--grn:#10b981;--red:#ef4444;--txt:#1e293b;--mut:#64748b;--brd:#e2e8f0;--gld:#f59e0b}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--txt);min-height:100vh;font-family:'Cairo',sans-serif;display:flex;flex-direction:column;align-items:center}
-.hdr{width:100%;background:var(--card);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
-.logo{font-size:1.4rem;font-weight:900;color:var(--pri);cursor:pointer}
-.langs{display:flex;gap:5px;background:var(--bg);padding:4px;border-radius:12px}
-.langs button{padding:6px 12px;border:none;border-radius:8px;font-weight:bold;background:none;color:var(--mut);cursor:pointer;font-family:inherit}
-.langs button.act{background:var(--pri);color:#fff}
-.cnt{width:100%;max-width:800px;padding:20px;flex:1}
-.stitle{font-size:1.3rem;font-weight:900;margin-bottom:15px;display:flex;align-items:center;gap:10px}
-.lpath{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
-.lnode{background:var(--card);border-radius:16px;padding:15px 20px;display:flex;align-items:center;gap:15px;border:2px solid var(--brd);cursor:pointer;transition:.2s}
-.lnode:hover:not(.lck){transform:translateY(-3px);border-color:var(--pri)}
-.lnode.lck{opacity:.6;cursor:not-allowed;background:#f1f5f9}
-.lnode.done{border-color:var(--grn);background:#f0fdf4}
-.licon{width:50px;height:50px;border-radius:50%;background:#e0e7ff;color:var(--pri);display:flex;justify-content:center;align-items:center;font-size:1.3rem;font-weight:900;flex-shrink:0}
-.done .licon{background:#dcfce7;color:var(--grn)}
-.linfo h3{font-size:1.1rem;margin-bottom:3px}
-.linfo p{font-size:.9rem;color:var(--mut)}
-.qscr{display:none;flex-direction:column}
-.qhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.pbar{flex:1;height:12px;background:var(--brd);border-radius:10px;margin:0 15px;overflow:hidden}
-.pfill{height:100%;background:var(--pri);width:0;transition:.4s}
-.qcard{background:var(--card);border-radius:20px;padding:30px 20px;box-shadow:0 10px 25px rgba(0,0,0,.05);text-align:center}
-.qtext{font-size:1.3rem;font-weight:bold;color:var(--mut);margin-bottom:20px}
-.tsent{font-size:1.8rem;font-weight:900;color:var(--pri);margin-bottom:30px;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.spk{background:none;border:none;font-size:1.4rem;cursor:pointer}
-.opts{display:flex;flex-direction:column;gap:12px}
-.opt{padding:16px;border:2px solid var(--brd);border-radius:12px;background:var(--card);font-size:1.2rem;cursor:pointer;font-weight:bold;font-family:inherit;transition:.2s}
-.opt:hover:not(:disabled){border-color:var(--pri);background:#f5f3ff}
-.opt.correct{border-color:var(--grn);background:#dcfce7;color:#166534}
-.opt.wrong{border-color:var(--red);background:#fee2e2;color:#991b1b}
-.actrow{display:flex;gap:10px;margin-top:20px}
-.btn{padding:14px;border:none;border-radius:12px;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit;display:flex;justify-content:center;align-items:center}
-.bpri{background:var(--pri);color:#fff;width:100%;margin-bottom:10px}
-.bsec{background:#f1f5f9;color:var(--txt);width:100%}
-.bhint{background:#fef3c7;color:#92400e;flex:1}
-.bchk{background:var(--pri);color:#fff;flex:1;display:none}
-.bnxt{background:var(--grn);color:#fff;flex:1;display:none}
-.hintbox{background:#fffbeb;border:2px solid var(--gld);padding:15px;border-radius:12px;margin-top:20px;display:none;text-align:right}
-.rscr{display:none;text-align:center;padding:30px 20px;background:var(--card);border-radius:20px}
-.ricon{font-size:4rem;margin-bottom:10px}
-.rtitle{font-size:1.8rem;font-weight:900;margin-bottom:10px}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:25px 0}
-.sbox{background:var(--bg);padding:15px;border-radius:12px}
-.snum{font-size:1.8rem;font-weight:900;color:var(--pri)}
-.slbl{font-size:.85rem;color:var(--mut)}
-.mbox{background:#fef2f2;border:2px solid var(--red);padding:15px;border-radius:12px;margin-bottom:15px;text-align:right}
+
+:root {
+
+  --bg:#101522;
+
+  --panel:#1a2335;
+
+  --panel2:#222e43;
+
+  --text:#f4f6fb;
+
+  --muted:#aab5c8;
+
+  --accent:#72d6bd;
+
+  --gold:#f2c879;
+
+  --danger:#ff8585;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:var(--text);
+
+  font-family:Arial,sans-serif;
+
+}
+
+header{
+
+  padding:25px 6%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  border-bottom:1px solid #ffffff15;
+
+  flex-wrap:wrap;
+
+  gap:15px;
+
+}
+
+.logo{font-size:25px;font-weight:bold;letter-spacing:2px}
+
+.logo span{color:var(--accent)}
+
+select,button{
+
+  padding:11px 15px;
+
+  border:0;
+
+  border-radius:9px;
+
+  font-size:14px;
+
+  cursor:pointer;
+
+}
+
+select{background:var(--panel2);color:white}
+
+button{
+
+  background:var(--accent);
+
+  color:#10221f;
+
+  font-weight:bold;
+
+}
+
+button:hover{opacity:.85}
+
+.hero{
+
+  padding:55px 7% 35px;
+
+  text-align:center;
+
+}
+
+.hero h1{font-size:clamp(30px,6vw,52px);margin:10px}
+
+.hero h1 span{color:var(--accent)}
+
+.hero p{color:var(--muted);line-height:1.7}
+
+.container{max-width:1100px;margin:auto;padding:20px}
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+
+  gap:14px;
+
+  margin:20px 0 35px;
+
+}
+
+.stat,.card,.lesson,.quiz{
+
+  background:var(--panel);
+
+  border:1px solid #ffffff12;
+
+  border-radius:15px;
+
+  padding:20px;
+
+}
+
+.stat{text-align:center}
+
+.stat strong{font-size:26px;color:var(--accent);display:block}
+
+.stat small{color:var(--muted)}
+
+h2{margin-top:35px}
+
+.levels{
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:15px;
+
+}
+
+.card{transition:.2s}
+
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+
+.card h3{color:var(--accent);margin-top:0}
+
+.card p{color:var(--muted);line-height:1.6}
+
+.tag{color:var(--gold);font-size:12px}
+
+.progress{
+
+  height:7px;background:#ffffff18;border-radius:20px;margin:15px 0;
+
+  overflow:hidden;
+
+}
+
+.progress div{height:100%;background:var(--accent);width:0}
+
+.hidden{display:none}
+
+.lesson{margin-top:20px;line-height:1.8}
+
+.word{
+
+  display:flex;justify-content:space-between;align-items:center;
+
+  gap:10px;padding:12px;margin:8px 0;
+
+  background:var(--panel2);border-radius:9px;
+
+}
+
+.word strong{font-size:19px}
+
+.word button{padding:7px 12px}
+
+.answer{
+
+  display:block;width:100%;text-align:left;
+
+  margin:9px 0;background:var(--panel2);color:white;
+
+  border:1px solid #ffffff20;
+
+}
+
+.answer.correct{background:#1b614b}
+
+.answer.wrong{background:#733c43}
+
+.notice{color:var(--muted);font-size:13px}
+
+footer{text-align:center;padding:35px;color:var(--muted)}
+
+[dir="rtl"]{text-align:right}
+
 </style>
+
 </head>
+
 <body>
-<div class="hdr">
-<div class="logo" onclick="goHome()">🎓 Hadi Academy</div>
-<div class="langs">
-<button id="b-ar" class="act" onclick="setLang('ar')">عربي</button>
-<button id="b-en" onclick="setLang('en')">EN</button>
-<button id="b-ru" onclick="setLang('ru')">РУ</button>
-</div>
-</div>
-<div class="cnt">
-<div id="home">
-<div id="pA0">
-<h2 class="stitle"><span style="background:var(--pri);color:#fff;padding:4px 10px;border-radius:8px;font-size:.9rem">A0</span> <span id="tA0"></span></h2>
-<div class="lpath" id="lA0"></div>
-</div>
-<div id="pA1" style="display:none">
-<h2 class="stitle"><span style="background:var(--grn);color:#fff;padding:4px 10px;border-radius:8px;font-size:.9rem">A1</span> <span id="tA1"></span></h2>
-<div class="lpath" id="lA1"></div>
-</div>
-</div>
-<div id="quiz" class="qscr">
-<div class="qhdr">
-<button onclick="goHome()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--mut)">✕</button>
-<div class="pbar"><div class="pfill" id="pfill"></div></div>
-<div style="font-weight:bold;color:var(--mut)" id="qcnt">1/3</div>
-</div>
-<div class="qcard">
-<div class="qtext" id="qtext"></div>
-<div class="tsent" id="tsent"></div>
-<div class="opts" id="opts"></div>
-<div class="hintbox" id="hintbox"><span id="htxt"></span></div>
-<div class="actrow">
-<button class="btn bhint" id="bhint" onclick="showHint()"></button>
-<button class="btn bchk" id="bchk" onclick="checkAns()"></button>
-<button class="btn bnxt" id="bnxt" onclick="nextQ()"></button>
-</div>
-</div>
-</div>
-<div id="results" class="rscr">
-<div class="ricon" id="ricon">🏆</div>
-<h2 class="rtitle" id="rtitle"></h2>
-<div class="sgrid">
-<div class="sbox"><div class="snum" id="stot">0</div><div class="slbl" id="stotl"></div></div>
-<div class="sbox"><div class="snum" id="shnt">0</div><div class="slbl" id="shntl"></div></div>
-</div>
-<div class="mbox" id="mbox" style="display:none"><h4 id="mtxt"></h4></div>
-<button class="btn bpri" id="bretry" onclick="reviewMistakes()"></button>
-<button class="btn bsec" id="bnext" onclick="nextLevel()"></button>
-<button class="btn bsec" style="margin-top:10px" onclick="goHome()"></button>
-</div>
-</div>
+
+<header>
+
+  <div class="logo">HADI <span>ACADEMY</span></div>
+
+  <select id="language" onchange="changeLanguage()">
+
+    <option value="en">English</option>
+
+    <option value="ar">العربية</option>
+
+    <option value="ru">Русский</option>
+
+  </select>
+
+</header>
+
+<section class="hero">
+
+  <div class="tag">YOUR JOURNEY STARTS HERE</div>
+
+  <h1 id="heroTitle">Learn <span>Russian</span> with confidence</h1>
+
+  <p id="heroText">From your first Russian word to advanced fluency.<br>
+
+  Learn grammar, vocabulary, pronunciation and more.</p>
+
+  <button onclick="document.getElementById('levelsTitle').scrollIntoView({behavior:'smooth'})" id="startBtn">Start learning</button>
+
+</section>
+
+<main class="container">
+
+  <div class="stats">
+
+    <div class="stat"><strong>7</strong><small id="statLevels">Learning levels</small></div>
+
+    <div class="stat"><strong id="completed">0</strong><small id="statCompleted">Completed lessons</small></div>
+
+    <div class="stat"><strong id="percent">0%</strong><small id="statProgress">Your progress</small></div>
+
+  </div>
+
+  <h2 id="levelsTitle">Choose your level</h2>
+
+  <div class="levels" id="levels"></div>
+
+  <section id="studyArea" class="hidden">
+
+    <h2 id="lessonHeading">Your lesson</h2>
+
+    <div class="lesson">
+
+      <div id="lessonContent"></div>
+
+      <button onclick="startQuiz()" id="quizBtn">Start quiz</button>
+
+      <button onclick="backToLevels()" style="background:#39465c;color:white" id="backBtn">Back to levels</button>
+
+    </div>
+
+    <div id="quizArea" class="quiz hidden"></div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <strong>HADI ACADEMY</strong>
+
+  <p>Learn a language. Discover a world.</p>
+
+  <small>Free Russian language learning platform</small>
+
+</footer>
+
 <script>
-const TXT={
-ar:{hintT:"تلميح",bhint:"تلميح 💡",bchk:"تحقق",bnxt:"التالي →",bretry:"مراجعة الأخطاء 🔄",bnext:"المستوى التالي ⏭️",home:"الرئيسية",lck:"مقفل 🔒",str:"ابدأ",rev:"مراجعة",stotl:"الأسئلة",shntl:"التلميحات",perf:"ممتاز! أتقنت المستوى",mist:"لقد أخطأت في بعض الأسئلة، لنراجعها.",tA0:"المستوى المبتدئ (A0)",tA1:"المستوى الأساسي (A1)"},
-en:{hintT:"Hint",bhint:"Hint 💡",bchk:"Check",bnxt:"Next →",bretry:"Review Errors 🔄",bnext:"Next Level ⏭️",home:"Home",lck:"Locked 🔒",str:"Start",rev:"Review",stotl:"Questions",shntl:"Hints",perf:"Perfect! Mastered",mist:"Some mistakes. Let's review.",tA0:"Beginner (A0)",tA1:"Basic (A1)"},
-ru:{hintT:"Подсказка",bhint:"Подсказка 💡",bchk:"Проверить",bnxt:"Далее →",bretry:"Работа над ошибками 🔄",bnext:"Следующий уровень ⏭️",home:"На главную",lck:"Закрыто 🔒",str:"Начать",rev:"Повторить",stotl:"Заданий",shntl:"Подсказок",perf:"Отлично!",mist:"Есть ошибки.",tA0:"Начальный (A0)",tA1:"Базовый (A1)"}
+
+const translations={
+
+en:{
+
+title:'Learn <span>Russian</span> with confidence',
+
+hero:'From your first Russian word to advanced fluency.<br>Learn grammar, vocabulary, pronunciation and more.',
+
+start:'Start learning',levels:'Choose your level',
+
+statLevels:'Learning levels',statCompleted:'Completed lessons',
+
+statProgress:'Your progress',lesson:'Your lesson',
+
+quiz:'Start quiz',back:'Back to levels',
+
+complete:'Complete lesson',correct:'Correct answer!',
+
+wrong:'Not quite. Try again!',
+
+finish:'You finished the quiz!',
+
+next:'Finish lesson',
+
+levelsNames:['Absolute Beginner','Beginner','Elementary','Intermediate','Upper Intermediate','Advanced','Proficiency'],
+
+descriptions:[
+
+'Learn the Russian alphabet, basic greetings and first words.',
+
+'Build simple sentences and learn everyday expressions.',
+
+'Talk about your daily life, family, work and hobbies.',
+
+'Improve your grammar and express more complex ideas.',
+
+'Understand longer texts and communicate naturally.',
+
+'Explore advanced grammar, idioms and detailed discussions.',
+
+'Master sophisticated Russian and understand subtle meanings.'
+
+]
+
+},
+
+ar:{
+
+title:'تعلّم <span>الروسية</span> بثقة',
+
+hero:'من أول كلمة روسية إلى الطلاقة المتقدمة.<br>تعلّم القواعد والمفردات والنطق وأكثر.',
+
+start:'ابدأ التعلّم',levels:'اختر مستواك',
+
+statLevels:'المستويات التعليمية',statCompleted:'الدروس المكتملة',
+
+statProgress:'نسبة تقدّمك',lesson:'درسك',
+
+quiz:'ابدأ الاختبار',back:'العودة للمستويات',
+
+complete:'أكمل الدرس',correct:'إجابة صحيحة!',
+
+wrong:'ليس تماماً، حاول مجدداً!',
+
+finish:'لقد أنهيت الاختبار!',
+
+next:'إنهاء الدرس',
+
+levelsNames:['مبتدئ تماماً','مبتدئ','أساسي','متوسط','فوق المتوسط','متقدم','إتقان'],
+
+descriptions:[
+
+'تعلّم الأبجدية الروسية والتحيات والكلمات الأولى.',
+
+'كوّن جملاً بسيطة وتعلّم التعبيرات اليومية.',
+
+'تحدّث عن حياتك اليومية وعائلتك وعملك وهواياتك.',
+
+'طوّر قواعدك وعبّر عن أفكار أكثر تعقيداً.',
+
+'افهم النصوص الطويلة وتواصل بصورة طبيعية.',
+
+'اكتشف القواعد المتقدمة والتعابير والنقاشات المفصلة.',
+
+'أتقن اللغة الروسية وافهم المعاني الدقيقة.'
+
+]
+
+},
+
+ru:{
+
+title:'Изучайте <span>русский</span> уверенно',
+
+hero:'От первого русского слова до свободного владения языком.<br>Грамматика, словарный запас и произношение.',
+
+start:'Начать обучение',levels:'Выберите уровень',
+
+statLevels:'Уровни обучения',statCompleted:'Завершённые уроки',
+
+statProgress:'Ваш прогресс',lesson:'Ваш урок',
+
+quiz:'Начать тест',back:'Назад к уровням',
+
+complete:'Завершить урок',
+
+correct:'Правильный ответ!',
+
+wrong:'Попробуйте ещё раз!',
+
+finish:'Вы завершили тест!',
+
+next:'Завершить урок',
+
+levelsNames:['Начальный с нуля','Начальный','Элементарный','Средний','Выше среднего','Продвинутый','Свободное владение'],
+
+descriptions:[
+
+'Изучайте русский алфавит, приветствия и первые слова.',
+
+'Составляйте простые предложения и изучайте повседневные выражения.',
+
+'Говорите о повседневной жизни, семье и увлечениях.',
+
+'Улучшайте грамматику и выражайте сложные мысли.',
+
+'Читайте длинные тексты и общайтесь естественно.',
+
+'Изучайте сложную грамматику и устойчивые выражения.',
+
+'Свободно владейте русским языком и понимайте тонкости.'
+
+]
+
+}
+
 };
-const C={
-A0:[
-{id:1,i:"1",t:"التحيات",qs:[
-{q:{ar:"كيف تقول مرحباً؟",en:"How to say hello?",ru:"Как сказать привет?"},tx:"___! Как дела?",o:["Привет","Пока","Спасибо"],a:0,h:{ar:"تحية.",en:"Greeting.",ru:"Приветствие."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Доброе утро",o:["مساء الخير","صباح الخير","وداعاً"],a:1,h:{ar:"تبدأ بها يومك.",en:"Start of day.",ru:"Начало дня."}},
-{q:{ar:"كيف تقول وداعاً؟",en:"How to say goodbye?",ru:"Как сказать пока?"},tx:"___!",o:["Привет","Пока","Да"],a:1,h:{ar:"عكس مرحباً.",en:"Opposite of hello.",ru:"Не привет."}}
-]},
-{id:2,i:"2",t:"التعريف",qs:[
-{q:{ar:"أكمل: اسمي هادي",en:"Complete: My name is Hadi",ru:"Меня зовут Хади"},tx:"Меня ___ Хади.",o:["зовут","живу","люблю"],a:0,h:{ar:"يُدعى.",en:"Called.",ru:"Зовут."}},
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Как тебя зовут?",o:["من أين أنت؟","ما اسمك؟","كم عمرك؟"],a:1,h:{ar:"سؤال اسم.",en:"Name question.",ru:"Вопрос имени."}},
-{q:{ar:"أكمل: أنا من سوريا",en:"Complete: I am from Syria",ru:"Я из Сирии"},tx:"Я ___ Сирии.",o:["из","в","на"],a:0,h:{ar:"للأصل.",en:"Origin.",ru:"Откуда."}}
-]},
-{id:3,i:"3",t:"الأرقام",qs:[
-{q:{ar:"اختر 1",en:"Choose 1",ru:"Выбери 1"},tx:"___",o:["Один","Два","Три"],a:0,h:{ar:"الأول.",en:"First.",ru:"Первое."}},
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Пять",o:["4","5","6"],a:1,h:{ar:"أصابع.",en:"Fingers.",ru:"Пальцы."}},
-{q:{ar:"اختر 10",en:"Choose 10",ru:"Выбери 10"},tx:"___",o:["Восемь","Девять","Десять"],a:2,h:{ar:"الأخير.",en:"Last.",ru:"Последнее."}}
-]},
-{id:4,i:"4",t:"الألوان",qs:[
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Красный",o:["أزرق","أحمر","أخضر"],a:1,h:{ar:"الدم.",en:"Blood.",ru:"Кровь."}},
-{q:{ar:"كيف تقول أبيض؟",en:"How to say white?",ru:"Как сказать белый?"},tx:"___",o:["Белый","Черный","Синий"],a:0,h:{ar:"الثلج.",en:"Snow.",ru:"Снег."}},
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Зеленый",o:["أصفر","أخضر","أسود"],a:1,h:{ar:"العشب.",en:"Grass.",ru:"Трава."}}
-]},
-{id:5,i:"5",t:"العائلة",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Мама",o:["أب","أم","أخت"],a:1,h:{ar:"الأنثى.",en:"Female.",ru:"Женщина."}},
-{q:{ar:"كيف تقول أخ؟",en:"How to say brother?",ru:"Как сказать брат?"},tx:"___",o:["Брат","Сестра","Папа"],a:0,h:{ar:"ذكر.",en:"Male.",ru:"Мужчина."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Семья",o:["عائلة","بيت","صديق"],a:0,h:{ar:"أقارب.",en:"Relatives.",ru:"Родные."}}
-]},
-{id:6,i:"6",t:"الطعام",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Хлеб",o:["ماء","خبز","لحم"],a:1,h:{ar:"دقيق.",en:"Flour.",ru:"Мука."}},
-{q:{ar:"كيف تقول تفاحة؟",en:"How to say apple?",ru:"Как сказать яблоко?"},tx:"___",o:["Яблоко","Молоко","Сыр"],a:0,h:{ar:"فاكهة.",en:"Fruit.",ru:"Фрукт."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Мясо",o:["سمك","لحم","دجاج"],a:1,h:{ar:"بروتين.",en:"Protein.",ru:"Белок."}}
-]},
-{id:7,i:"7",t:"المشروبات",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Вода",o:["شاي","قهوة","ماء"],a:2,h:{ar:"شفاف.",en:"Clear.",ru:"Прозрачная."}},
-{q:{ar:"كيف تقول شاي؟",en:"How to say tea?",ru:"Как сказать чай?"},tx:"___",o:["Чай","Кофе","Сок"],a:0,h:{ar:"ساخن.",en:"Hot.",ru:"Горячий."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Молоко",o:["حليب","عصير","نبيذ"],a:0,h:{ar:"أبيض.",en:"White.",ru:"Белое."}}
-]},
-{id:8,i:"8",t:"الحيوانات",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Собака",o:["قطة","كلب","حصان"],a:1,h:{ar:"وفي.",en:"Loyal.",ru:"Верный."}},
-{q:{ar:"كيف تقول قطة؟",en:"How to say cat?",ru:"Как сказать кошка?"},tx:"___",o:["Кошка","Птица","Рыба"],a:0,h:{ar:"مياو.",en:"Meow.",ru:"Мяу."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Птица",o:["سمكة","طائر","بقرة"],a:1,h:{ar:"تطير.",en:"Flies.",ru:"Летает."}}
-]},
-{id:9,i:"9",t:"المنزل",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Дом",o:["سيارة","منزل","شارع"],a:1,h:{ar:"تسكن.",en:"Live.",ru:"Живешь."}},
-{q:{ar:"كيف تقول باب؟",en:"How to say door?",ru:"Как сказать дверь?"},tx:"___",o:["Окно","Дверь","Стол"],a:1,h:{ar:"مدخل.",en:"Entrance.",ru:"Вход."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Окно",o:["نافذة","كرسي","سرير"],a:0,h:{ar:"نرى.",en:"See.",ru:"Видим."}}
-]},
-{id:10,i:"10",t:"الملابس",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Рубашка",o:["بنطال","قميص","حذاء"],a:1,h:{ar:"علوي.",en:"Top.",ru:"Верхняя."}},
-{q:{ar:"كيف تقول حذاء؟",en:"How to say shoes?",ru:"Как сказать обувь?"},tx:"___",o:["Обувь","Шапка","Куртка"],a:0,h:{ar:"قدم.",en:"Foot.",ru:"Нога."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Пальто",o:["معطف","قبعة","جوارب"],a:0,h:{ar:"شتاء.",en:"Winter.",ru:"Зима."}}
-]}
-],
-A1:[
-{id:11,i:"1",t:"الأفعال",qs:[
-{q:{ar:"أكمل: أنا أقرأ",en:"I read",ru:"Я читаю"},tx:"Я ___ книгу.",o:["читаю","читаешь","читает"],a:0,h:{ar:"أنا.",en:"I.",ru:"Я."}},
-{q:{ar:"أكمل: هو يكتب",en:"He writes",ru:"Он пишет"},tx:"Он ___ письмо.",o:["пишу","пишет","пишут"],a:1,h:{ar:"هو.",en:"He.",ru:"Он."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"говорить",o:["يتحدث","يسمع","يرى"],a:0,h:{ar:"كلام.",en:"Speech.",ru:"Речь."}}
-]},
-{id:12,i:"2",t:"الوقت",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Сейчас",o:["غداً","الآن","أمس"],a:1,h:{ar:"اللحظة.",en:"Moment.",ru:"Сейчас."}},
-{q:{ar:"كيف تقول ساعة؟",en:"How to say hour?",ru:"Как сказать час?"},tx:"___",o:["Час","День","Год"],a:0,h:{ar:"60 دقيقة.",en:"60 min.",ru:"60 минут."}},
-{q:{ar:"أكمل: الثالثة",en:"Three hours",ru:"Три часа"},tx:"Три ___",o:["часа","минуты","секунды"],a:0,h:{ar:"جمع.",en:"Plural.",ru:"Множественное."}}
-]},
-{id:13,i:"3",t:"الأسبوع",qs:[
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Понедельник",o:["الجمعة","الاثنين","الأحد"],a:1,h:{ar:"عمل.",en:"Work.",ru:"Работа."}},
-{q:{ar:"كيف تقول الجمعة؟",en:"How to say Friday?",ru:"Как сказать пятница?"},tx:"___",o:["Пятница","Суббота","Среда"],a:0,h:{ar:"نهاية.",en:"End.",ru:"Конец."}},
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Воскресенье",o:["السبت","الأحد","الثلاثاء"],a:1,h:{ar:"عطلة.",en:"Holiday.",ru:"Выходной."}}
-]},
-{id:14,i:"4",t:"الطقس",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Солнце",o:["مطر","شمس","ثلج"],a:1,h:{ar:"ضوء.",en:"Light.",ru:"Свет."}},
-{q:{ar:"كيف تقول بارد؟",en:"How to say cold?",ru:"Как сказать холодно?"},tx:"___",o:["Холодно","Жарко","Ветрено"],a:0,h:{ar:"عكس حار.",en:"Not hot.",ru:"Не жарко."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Дождь",o:["ثلج","رياح","مطر"],a:2,h:{ar:"سحاب.",en:"Clouds.",ru:"Облака."}}
-]},
-{id:15,i:"5",t:"المواصلات",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Машина",o:["طائرة","سيارة","قطار"],a:1,h:{ar:"طريق.",en:"Road.",ru:"Дорога."}},
-{q:{ar:"كيف تقول قطار؟",en:"How to say train?",ru:"Как сказать поезд?"},tx:"___",o:["Поезд","Самолет","Автобус"],a:0,h:{ar:"قضبان.",en:"Rails.",ru:"Рельсы."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Самолет",o:["سفينة","دراجة","طائرة"],a:2,h:{ar:"سماء.",en:"Sky.",ru:"Небо."}}
-]},
-{id:16,i:"6",t:"المدينة",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Город",o:["قرية","مدينة","شارع"],a:1,h:{ar:"كبيرة.",en:"Big.",ru:"Большой."}},
-{q:{ar:"كيف تقول شارع؟",en:"How to say street?",ru:"Как сказать улица?"},tx:"___",o:["Улица","Дом","Площадь"],a:0,h:{ar:"نمشي.",en:"Walk.",ru:"Идем."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Магазин",o:["مدرسة","مستشفى","متجر"],a:2,h:{ar:"شراء.",en:"Buy.",ru:"Покупка."}}
-]},
-{id:17,i:"7",t:"الجسم",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Голова",o:["يد","رأس","قدم"],a:1,h:{ar:"تفكير.",en:"Think.",ru:"Думать."}},
-{q:{ar:"كيف تقول عين؟",en:"How to say eye?",ru:"Как сказать глаз?"},tx:"___",o:["Глаз","Рот","Нос"],a:0,h:{ar:"نرى.",en:"See.",ru:"Видим."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Рука",o:["رجل","يد","أذن"],a:1,h:{ar:"نكتب.",en:"Write.",ru:"Пишем."}}
-]},
-{id:18,i:"8",t:"الألوان 2",qs:[
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Оранжевый",o:["برتقالي","وردي","بني"],a:0,h:{ar:"فاكهة.",en:"Fruit.",ru:"Фрукт."}},
-{q:{ar:"كيف تقول رمادي؟",en:"How to say gray?",ru:"Как сказать серый?"},tx:"___",o:["Серый","Коричневый","Фиолетовый"],a:0,h:{ar:"بين أبيض وأسود.",en:"Between white and black.",ru:"Между белым и черным."}},
-{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Розовый",o:["أحمر","وردي","أصفر"],a:1,h:{ar:"زهور.",en:"Flowers.",ru:"Цветы."}}
-]},
-{id:19,i:"9",t:"الهوايات",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Спорт",o:["رياضة","موسيقى","قراءة"],a:0,h:{ar:"حركة.",en:"Movement.",ru:"Движение."}},
-{q:{ar:"كيف تقول كتاب؟",en:"How to say book?",ru:"Как сказать книга?"},tx:"___",o:["Книга","Фильм","Игра"],a:0,h:{ar:"نقرأ.",en:"Read.",ru:"Читаем."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Музыка",o:["رسم","موسيقى","رقص"],a:1,h:{ar:"نسمع.",en:"Listen.",ru:"Слушаем."}}
-]},
-{id:20,i:"10",t:"السفر",qs:[
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Билет",o:["حقيبة","تذكرة","جواز"],a:1,h:{ar:"ندخل.",en:"Enter.",ru:"Вход."}},
-{q:{ar:"كيف تقول فندق؟",en:"How to say hotel?",ru:"Как сказать отель?"},tx:"___",o:["Отель","Аэропорт","Вокзал"],a:0,h:{ar:"نسكن.",en:"Stay.",ru:"Живем."}},
-{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Чемодан",o:["حقيبة سفر","خريطة","كاميرا"],a:0,h:{ar:"ملابس.",en:"Clothes.",ru:"Одежда."}}
-]}
-]};
 
-let lang='ar',aLev=null,qs=[],qIdx=0,sel=null,ansd=false,hnts=0,mist=[],isRev=false,prog=JSON.parse(localStorage.getItem('hadi_vfinal'))||{};
-const T=k=>TXT[lang][k];
+const courses=[
 
-function init(){setLang(lang)}
+{
 
-function setLang(l){
-lang=l;
-['ar','en','ru'].forEach(x=>document.getElementById('b-'+x).classList.toggle('act',x===l));
-document.documentElement.dir=l==='ar'?'rtl':'ltr';
-document.getElementById('bhint').innerText=T('bhint');document.getElementById('bchk').innerText=T('bchk');document.getElementById('bnxt').innerText=T('bnxt');
-document.getElementById('bretry').innerText=T('bretry');document.getElementById('bnext').innerText=T('bnext');
-document.getElementById('tA0').innerText=T('tA0');document.getElementById('tA1').innerText=T('tA1');
-document.getElementById('stotl').innerText=T('stotl');document.getElementById('shntl').innerText=T('shntl');
-if(document.getElementById('home').style.display!=='none')renderHome();
-else if(document.getElementById('quiz').style.display==='flex'){
-if(!ansd)renderQ();
-else{document.getElementById('qtext').innerText=qs[qIdx].q[lang];document.getElementById('htxt').innerText=qs[qIdx].h[lang];}
-}else if(document.getElementById('results').style.display==='block')renderRes();
+name:'A0',lessons:[
+
+{title:'The Russian alphabet',words:[
+
+['А а','a','مثل a في كلمة мама'],
+
+['Б б','b','مثل b في كلمة банк'],
+
+['В в','v','مثل v في كلمة вода'],
+
+['Г г','g','مثل g في كلمة город'],
+
+['Д д','d','مثل d في كلمة дом'],
+
+['М м','m','مثل m في كلمة мама']
+
+],question:'What is the Russian word for mother?',options:['Мама','Папа','Дом'],answer:0},
+
+{title:'First greetings',words:[
+
+['Привет','Hello','مرحباً - غير رسمي'],
+
+['Здравствуйте','Hello','مرحباً - رسمي'],
+
+['Спасибо','Thank you','شكراً'],
+
+['Пожалуйста','Please / You are welcome','من فضلك / العفو'],
+
+['Пока','Bye','إلى اللقاء - غير رسمي']
+
+],question:'What does Спасибо mean?',options:['Hello','Thank you','Goodbye'],answer:1}
+
+]
+
+},
+
+{
+
+name:'A1',lessons:[
+
+{title:'Introducing yourself',words:[
+
+['Меня зовут...','My name is...','اسمي...'],
+
+['Я студент','I am a student','أنا طالب'],
+
+['Я из Ливана','I am from Lebanon','أنا من لبنان'],
+
+['Как тебя зовут?','What is your name?','ما اسمك؟'],
+
+['Очень приятно','Nice to meet you','تشرفت بمعرفتك']
+
+],question:'How do you say My name is Hadi?',options:['Я студент','Меня зовут Хади','Я из России'],answer:1},
+
+{title:'Numbers and age',words:[
+
+['Один','One','واحد'],
+
+['Два','Two','اثنان'],
+
+['Три','Three','ثلاثة'],
+
+['Четыре','Four','أربعة'],
+
+['Пять','Five','خمسة'],
+
+['Сколько тебе лет?','How old are you?','كم عمرك؟']
+
+],question:'What does Два mean?',options:['One','Two','Three'],answer:1}
+
+]
+
+},
+
+{
+
+name:'A2',lessons:[
+
+{title:'Daily routine',words:[
+
+['Я просыпаюсь','I wake up','أستيقظ'],
+
+['Я завтракаю','I have breakfast','أتناول الفطور'],
+
+['Я учусь','I study','أدرس'],
+
+['Я работаю','I work','أعمل'],
+
+['Я отдыхаю','I rest','أستريح']
+
+],question:'What does Я учусь mean?',options:['I work','I study','I sleep'],answer:1}
+
+]
+
+},
+
+{
+
+name:'B1',lessons:[
+
+{title:'Talking about the past',words:[
+
+['Вчера','Yesterday','البارحة'],
+
+['На прошлой неделе','Last week','الأسبوع الماضي'],
+
+['Я был дома','I was at home (male)','كنت في المنزل'],
+
+['Я видел','I saw (male)','رأيت'],
+
+['Я сделал','I did (male)','فعلت']
+
+],question:'What does Вчера mean?',options:['Tomorrow','Yesterday','Today'],answer:1}
+
+]
+
+},
+
+{
+
+name:'B2',lessons:[
+
+{title:'Expressing opinions',words:[
+
+['Я считаю, что...','I believe that...','أعتقد أن...'],
+
+['На мой взгляд','In my opinion','من وجهة نظري'],
+
+['С другой стороны','On the other hand','من ناحية أخرى'],
+
+['Несмотря на','Despite','بالرغم من'],
+
+['Следовательно','Consequently','وبالتالي']
+
+],question:'How do you say In my opinion?',options:['Вчера','На мой взгляд','Спасибо'],answer:1}
+
+]
+
+},
+
+{
+
+name:'C1',lessons:[
+
+{title:'Advanced expressions',words:[
+
+['Тем не менее','Nevertheless','ومع ذلك'],
+
+['Более того','Moreover','علاوة على ذلك'],
+
+['Следует отметить','It should be noted','تجدر الإشارة'],
+
+['Вследствие','As a result of','نتيجةً لـ'],
+
+['Существенный','Significant','جوهري']
+
+],question:'What does Тем не менее mean?',options:['Nevertheless','Tomorrow','Always'],answer:0}
+
+]
+
+},
+
+{
+
+name:'C2',lessons:[
+
+{title:'Precision and nuance',words:[
+
+['Двусмысленный','Ambiguous','ملتبس'],
+
+['Исчерпывающий','Comprehensive','شامل'],
+
+['Противоречие','Contradiction','تناقض'],
+
+['Уместный','Appropriate','ملائم'],
+
+['Само собой разумеется','It goes without saying','من البديهي']
+
+],question:'What does Противоречие mean?',options:['Agreement','Contradiction','Opportunity'],answer:1}
+
+]
+
 }
 
-function renderHome(){
-document.getElementById('home').style.display='block';document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='none';
-document.getElementById('lA0').innerHTML='';document.getElementById('lA1').innerHTML='';
-C.A0.forEach((l,i)=>{let u=i===0||prog[C.A0[i-1].id];let d=prog[l.id];document.getElementById('lA0').appendChild(mkNode(l,u,d));});
-let u1=prog[10];document.getElementById('pA1').style.display=u1?'block':'none';
-C.A1.forEach((l,i)=>{let u=i===0?u1:prog[C.A1[i-1].id];let d=prog[l.id];document.getElementById('lA1').appendChild(mkNode(l,u,d));});
+];
+
+let currentCourse=0;
+
+let currentLesson=0;
+
+let currentLanguage='en';
+
+let completedLessons=JSON.parse(localStorage.getItem('hadiCompleted')||'[]');
+
+function t(key){return translations[currentLanguage][key]}
+
+function renderLevels(){
+
+ const container=document.getElementById('levels');
+
+ container.innerHTML='';
+
+ courses.forEach((course,i)=>{
+
+  const total=course.lessons.length;
+
+  const done=course.lessons.filter((l,j)=>completedLessons.includes(i+'-'+j)).length;
+
+  const percent=Math.round(done/total*100);
+
+  const card=document.createElement('div');
+
+  card.className='card';
+
+  card.innerHTML=`
+
+   <div class="tag">LEVEL ${course.name}</div>
+
+   <h3>${t('levelsNames')[i]}</h3>
+
+   <p>${t('descriptions')[i]}</p>
+
+   <div class="progress"><div style="width:${percent}%"></div></div>
+
+   <small>${done}/${total} lessons completed</small><br><br>
+
+   <button onclick="openCourse(${i})">Open level</button>`;
+
+  container.appendChild(card);
+
+ });
+
+ updateStats();
+
 }
 
-function mkNode(l,u,d){
-let div=document.createElement('div');div.className=`lnode ${d?'done':''} ${!u?'lck':''}`;
-div.innerHTML=`<div class="licon">${d?'✓':l.i}</div><div class="linfo"><h3>${l.i}: ${l.t}</h3><p>${!u?T('lck'):(d?T('rev'):T('str'))}</p></div>`;
-if(u)div.onclick=()=>startL(l);return div;
+function updateStats(){
+
+ document.getElementById('completed').textContent=completedLessons.length;
+
+ const total=courses.reduce((sum,c)=>sum+c.lessons.length,0);
+
+ const percent=Math.round(completedLessons.length/total*100);
+
+ document.getElementById('percent').textContent=percent+'%';
+
 }
 
-function startL(l){
-aLev=l;qs=[...l.qs];qIdx=0;hnts=0;mist=[];isRev=false;
-document.getElementById('home').style.display='none';document.getElementById('results').style.display='none';document.getElementById('quiz').style.display='flex';renderQ();
+function openCourse(i){
+
+ currentCourse=i;
+
+ currentLesson=0;
+
+ document.getElementById('studyArea').classList.remove('hidden');
+
+ document.getElementById('quizArea').classList.add('hidden');
+
+ document.getElementById('studyArea').scrollIntoView({behavior:'smooth'});
+
+ renderLesson();
+
 }
 
-function renderQ(){
-let q=qs[qIdx];
-document.getElementById('qcnt').innerText=`${qIdx+1}/${qs.length}`;document.getElementById('pfill').style.width=`${(qIdx/qs.length)*100}%`;
-let s=`<button class="spk" onclick="speak('${q.tx.replace(/___/g,'')}')">🔊</button>`;
-document.getElementById('qtext').innerText=q.q[lang];document.getElementById('tsent').innerHTML=`${q.tx} ${s}`;
-let oDiv=document.getElementById('opts');oDiv.innerHTML='';
-q.o.forEach((
+function renderLesson(){
+
+ const lesson=courses[currentCourse].lessons[currentLesson];
+
+ document.getElementById('lessonHeading').textContent=
+
+ t('lesson')+' — '+courses[currentCourse].name;
+
+ let html=`<h3>${lesson.title}</h3>
+
+ <p class="notice">Listen to the Russian pronunciation and repeat the words.</p>`;
+
+ lesson.words.forEach(w=>{
+
+  html+=`<div class="word">
+
+   <div><strong>${w[0]}</strong><br><span>${w[1]}</span><br>
+
+   <small class="notice">${w[2]}</small></div>
+
+   <button onclick="speak('${w[0]}')">🔊</button>
+
+  </div>`;
+
+ });
+
+ document.getElementById('lessonContent').innerHTML=html;
+
+ document.getElementById('quizBtn').textContent=t('quiz');
+
+ document.getElementById('backBtn').textContent=t('back');
+
+}
+
+function speak(word){
+
+ const utterance=new SpeechSynthesisUtterance(word);
+
+ utterance.lang='ru-RU';
+
+ utterance.rate=.8;
+
+ speechSynthesis.speak(utterance);
+
+}
+
+function startQuiz(){
+
+ const lesson=courses[currentCourse].lessons[currentLesson];
+
+ const area=document.getElementById('quizArea');
+
+ area.classList.remove('hidden');
+
+ let html=`<h3>${lesson.question}</h3>`;
+
+ lesson.options.forEach((option,i)=>{
+
+  html+=`<button class="answer" onclick="checkAnswer(${i})">${option}</button>`;
+
+ });
+
+ area.innerHTML=html;
+
+ area.scrollIntoView({behavior:'smooth'});
+
+}
+
+function checkAnswer(selected){
+
+ const lesson=courses[currentCourse].lessons[currentLesson];
+
+ const area=document.getElementById('quizArea');
+
+ const buttons=area.querySelectorAll('.answer');
+
+ buttons.forEach((button,i)=>{
+
+  button.disabled=true;
+
+  if(i===lesson.answer)button.classList.add('correct');
+
+  else if(i===selected)button.classList.add('wrong');
+
+ });
+
+ const message=document.createElement('p');
+
+ message.textContent=selected===lesson.answer?t('correct'):t('wrong');
+
+ area.appendChild(message);
+
+ const next=document.createElement('button');
+
+ next.textContent=t('next');
+
+ next.onclick=finishLesson;
+
+ area.appendChild(next);
+
+}
+
+function finishLesson(){
+
+ const key=currentCourse+'-'+currentLesson;
+
+ if(!completedLessons.includes(key)){
+
+  completedLessons.push(key);
+
+  localStorage.setItem('hadiCompleted',JSON.stringify(completedLessons));
+
+ }
+
+ const lessons=courses[currentCourse].lessons;
+
+ if(currentLesson<lessons.length-1){
+
+  currentLesson++;
+
+  document.getElementById('quizArea').classList.add('hidden');
+
+  renderLesson();
+
+ }else{
+
+  document.getElementById('lessonContent').innerHTML=
+
+  '<h3>'+t('finish')+'</h3><p>Great work! Keep learning every day.</p>';
+
+  document.getElementById('quizBtn').classList.add('hidden');
+
+ }
+
+ renderLevels();
+
+}
+
+function backToLevels(){
+
+ document.getElementById('studyArea').classList.add('hidden');
+
+ document.getElementById('quizArea').classList.add('hidden');
+
+ document.getElementById('quizBtn').classList.remove('hidden');
+
+ document.getElementById('levelsTitle').scrollIntoView({behavior:'smooth'});
+
+}
+
+function changeLanguage(){
+
+ currentLanguage=document.getElementById('language').value;
+
+ document.documentElement.lang=currentLanguage;
+
+ document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';
+
+ document.getElementById('heroTitle').innerHTML=t('title');
+
+ document.getElementById('heroText').innerHTML=t('hero');
+
+ document.getElementById('startBtn').textContent=t('start');
+
+ document.getElementById('levelsTitle').textContent=t('levels');
+
+ document.getElementById('statLevels').textContent=t('statLevels');
+
+ document.getElementById('statCompleted').textContent=t('statCompleted');
+
+ document.getElementById('statProgress').textContent=t('statProgress');
+
+ if(!document.getElementById('studyArea').classList.contains('hidden')){
+
+  renderLesson();
+
+ }
+
+ renderLevels();
+
+}
+
+renderLevels();
+
+changeLanguage();
+
+</script>
+
+</body>
+
+</html>
