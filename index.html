@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hadi Academy | Russian</title>
+<title>Hadi Academy | Russian Trainer</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap');
 
   :root{
-    --bg: #f8fafc; --card: #ffffff; --primary: #6366f1; --primary-dark: #4f46e5;
+    --bg: #f4f7fb; --card: #ffffff; --primary: #6366f1; --primary-dark: #4f46e5;
     --green: #10b981; --red: #ef4444; --text: #1e293b; --muted: #64748b;
     --border: #e2e8f0; --gold: #f59e0b; --purple: #8b5cf6;
   }
@@ -18,8 +18,8 @@
     font-family: 'Cairo', 'Nunito', sans-serif; display:flex; flex-direction:column; align-items:center;
   }
   
-  /* Header & UI */
-  .header{width:100%; background:rgba(255,255,255,0.9); backdrop-filter:blur(10px); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 15px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);}
+  /* Header */
+  .header{width:100%; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 20px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);}
   .logo{font-size:1.5rem; font-weight:900; color:var(--primary); cursor:pointer; display:flex; align-items:center; gap:8px;}
   .lang-switch{display:flex; gap:5px; background:#f1f5f9; padding:4px; border-radius:12px;}
   .lang-switch button{padding:6px 12px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; background:transparent; color:var(--muted); transition:0.3s; font-family:inherit;}
@@ -30,8 +30,8 @@
   /* Paths Screen */
   .section-title{font-size:1.5rem; font-weight:900; margin-bottom:20px; color:var(--text); display:flex; align-items:center; gap:10px;}
   .path-container{display:flex; flex-direction:column; gap:15px; margin-bottom:40px;}
-  .level-node{background:var(--card); border-radius:20px; padding:20px; display:flex; align-items:center; gap:20px; border:2px solid var(--border); cursor:pointer; transition:0.3s; position:relative; overflow:hidden;}
-  .level-node:hover:not(.locked){transform:translateY(-3px); border-color:var(--primary); box-shadow:0 10px 20px rgba(99,102,241,0.1);}
+  .level-node{background:var(--card); border-radius:20px; padding:20px; display:flex; align-items:center; gap:20px; border:2px solid var(--border); cursor:pointer; transition:0.3s; position:relative; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.02);}
+  .level-node:hover:not(.locked){transform:translateY(-3px); border-color:var(--primary); box-shadow:0 10px 25px rgba(99,102,241,0.15);}
   .level-node.locked{opacity:0.6; cursor:not-allowed; background:#f8fafc;}
   .level-node.completed{border-color:var(--green); background:#f0fdf4;}
   .level-icon{width:60px; height:60px; border-radius:50%; background:#e0e7ff; color:var(--primary); display:flex; justify-content:center; align-items:center; font-size:1.5rem; font-weight:900; flex-shrink:0;}
@@ -44,13 +44,18 @@
   .quiz-screen{display:none; flex-direction:column;}
   .quiz-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
   .progress-bar{flex:1; height:16px; background:#e2e8f0; border-radius:10px; margin:0 15px; overflow:hidden;}
-  .progress-fill{height:100%; background:var(--gold); width:0%; transition:0.4s; border-radius:10px;}
-  .question-card{background:var(--card); border-radius:24px; padding:40px 30px; box-shadow:0 10px 30px rgba(0,0,0,0.05); text-align:center; position:relative;}
-  .question-text{font-size:2rem; font-weight:900; margin-bottom:40px; color:var(--text);}
+  .progress-fill{height:100%; background:linear-gradient(90deg, var(--primary), var(--purple)); width:0%; transition:0.4s; border-radius:10px;}
+  .question-card{background:var(--card); border-radius:24px; padding:40px 30px; box-shadow:0 10px 30px rgba(0,0,0,0.05); text-align:center; position:relative; border:1px solid var(--border);}
   
-  .options{display:flex; flex-direction:column; gap:12px;}
-  .option{padding:18px; border:2px solid var(--border); border-radius:16px; background:var(--card); font-size:1.2rem; cursor:pointer; transition:0.2s; font-weight:700; color:var(--text); font-family:inherit;}
-  .option:hover:not(:disabled){border-color:var(--primary); background:#f5f3ff;}
+  /* النص المدمج */
+  .question-text { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-bottom: 40px; line-height: 1.6; }
+  .target-word { color: var(--primary-dark); font-size: 2.2rem; display: inline-block; background: #f8f5ff; padding: 5px 15px; border-radius: 12px; margin: 0 10px; border-bottom: 3px solid var(--primary); }
+  .speak-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; vertical-align: middle; margin-right: 5px; transition: 0.2s; }
+  .speak-btn:hover { transform: scale(1.2); }
+
+  .options{display:flex; flex-direction:column; gap:15px;}
+  .option{padding:20px; border:2px solid var(--border); border-radius:16px; background:var(--card); font-size:1.4rem; cursor:pointer; transition:0.2s; font-weight:900; color:var(--text); font-family:inherit;}
+  .option:hover:not(:disabled){border-color:var(--primary); background:#f5f3ff; transform:scale(1.02);}
   .option.correct{border-color:var(--green); background:#dcfce7; color:#166534;}
   .option.wrong{border-color:var(--red); background:#fee2e2; color:#991b1b;}
   .option:disabled{cursor:not-allowed; opacity:0.8;}
@@ -63,10 +68,10 @@
   .btn-hint{background:#fef3c7; color:#92400e; border:2px solid #fcd34d; flex:1;}
   .btn-check{background:var(--primary); color:#fff; flex:1; display:none; box-shadow:0 4px 15px rgba(99,102,241,0.3);}
   .btn-next{background:var(--green); color:#fff; flex:1; display:none;}
-  .actions-row{display:flex; gap:10px; margin-top:20px;}
+  .actions-row{display:flex; gap:10px; margin-top:25px;}
 
   /* Hint Box */
-  .hint-box{background:#fffbeb; border:2px solid var(--gold); padding:20px; border-radius:16px; margin-bottom:20px; display:none; text-align:right;}
+  .hint-box{background:#fffbeb; border:2px solid var(--gold); padding:20px; border-radius:16px; margin-top:25px; display:none; text-align:right;}
   .hint-box.show{display:block; animation:slideDown 0.3s;}
   .hint-box h4{color:#b45309; margin-bottom:8px; display:flex; align-items:center; gap:5px;}
 
@@ -97,19 +102,17 @@
 
 <div class="container">
   
-  <!-- Main Paths Screen -->
   <div id="homeScreen">
     <div id="pathA0">
-      <h2 class="section-title"><span style="background:var(--primary); color:white; padding:5px 12px; border-radius:10px; font-size:1rem;">A0</span> المستوى المبتدئ</h2>
+      <h2 class="section-title"><span style="background:var(--primary); color:white; padding:5px 12px; border-radius:10px; font-size:1rem;">A0</span> <span id="titleA0">المستوى المبتدئ</span></h2>
       <div class="path-container" id="levelsA0"></div>
     </div>
     <div id="pathA1" style="display:none;">
-      <h2 class="section-title"><span style="background:var(--green); color:white; padding:5px 12px; border-radius:10px; font-size:1rem;">A1</span> المستوى الأساسي</h2>
+      <h2 class="section-title"><span style="background:var(--green); color:white; padding:5px 12px; border-radius:10px; font-size:1rem;">A1</span> <span id="titleA1">المستوى الأساسي</span></h2>
       <div class="path-container" id="levelsA1"></div>
     </div>
   </div>
 
-  <!-- Quiz Screen -->
   <div id="quizScreen" class="quiz-screen">
     <div class="quiz-header">
       <button onclick="goHome()" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);">✕</button>
@@ -118,14 +121,15 @@
     </div>
     
     <div class="question-card">
+      <!-- الجملة المدمجة هنا -->
       <div class="question-text" id="questionText"></div>
       
+      <div class="options" id="optionsContainer"></div>
+
       <div class="hint-box" id="hintBox">
         <h4>💡 <span id="hintTitle">Подсказка</span></h4>
         <p id="hintText"></p>
       </div>
-
-      <div class="options" id="optionsContainer"></div>
 
       <div class="actions-row">
         <button class="btn btn-hint" id="btnHint" onclick="showHint()">Подсказка 💡</button>
@@ -135,7 +139,6 @@
     </div>
   </div>
 
-  <!-- Results Screen -->
   <div id="resultsScreen" class="results-screen">
     <div class="results-icon" id="resIcon">🏆</div>
     <h2 class="results-title" id="resTitle">Поздравляем!</h2>
@@ -166,44 +169,68 @@
 <script>
 /* ================= TRANSLATIONS ================= */
 const UI_TEXT = {
-  ar: { hintTitle: "تلميح", btnHint: "تلميح 💡", btnCheck: "تحقق", btnNext: "التالي →", retryMistakes: "مراجعة الأخطاء 🔄", nextLevel: "المستوى التالي ⏭️", home: "الرئيسية", locked: "مقفل 🔒", start: "ابدأ", review: "مراجعة", totalLabel: "إجمالي الأسئلة", hintsLabel: "التلميحات", perfect: "ممتاز! لقد أتقنت المستوى", mistakes: "لقد وقعت في بعض الأخطاء، دعنا نراجعها." },
-  en: { hintTitle: "Hint", btnHint: "Hint 💡", btnCheck: "Check", btnNext: "Next →", retryMistakes: "Review Mistakes 🔄", nextLevel: "Next Level ⏭️", home: "Home", locked: "Locked 🔒", start: "Start", review: "Review", totalLabel: "Total", hintsLabel: "Hints", perfect: "Perfect! You mastered this level", mistakes: "You made some mistakes. Let's review them." },
-  ru: { hintTitle: "Подсказка", btnHint: "Подсказка 💡", btnCheck: "Проверить", btnNext: "Далее →", retryMistakes: "Работа над ошибками 🔄", nextLevel: "Следующий уровень ⏭️", home: "На главную", locked: "Закрыто 🔒", start: "Начать", review: "Повторить", totalLabel: "Заданий", hintsLabel: "Подсказок", perfect: "Отлично! Уровень пройден!", mistakes: "Есть ошибки. Давай их повторим." }
+  ar: { 
+    instChoose: "اختر السؤال المناسب لكلمة", 
+    hintTitle: "تلميح", btnHint: "تلميح 💡", btnCheck: "تحقق", btnNext: "التالي →", 
+    retryMistakes: "مراجعة الأخطاء 🔄", nextLevel: "المستوى التالي ⏭️", home: "الرئيسية", 
+    locked: "مقفل 🔒", start: "ابدأ", review: "مراجعة", 
+    totalLabel: "إجمالي الأسئلة", hintsLabel: "التلميحات", 
+    perfect: "ممتاز! لقد أتقنت المستوى", mistakes: "لقد وقعت في بعض الأخطاء، دعنا نراجعها.",
+    titleA0: "المستوى المبتدئ", titleA1: "المستوى الأساسي"
+  },
+  en: { 
+    instChoose: "Choose the correct question word for", 
+    hintTitle: "Hint", btnHint: "Hint 💡", btnCheck: "Check", btnNext: "Next →", 
+    retryMistakes: "Review Mistakes 🔄", nextLevel: "Next Level ⏭️", home: "Home", 
+    locked: "Locked 🔒", start: "Start", review: "Review", 
+    totalLabel: "Total", hintsLabel: "Hints", 
+    perfect: "Perfect! You mastered this level", mistakes: "You made some mistakes. Let's review them.",
+    titleA0: "Beginner Level", titleA1: "Basic Level"
+  },
+  ru: { 
+    instChoose: "Задайте вопрос к слову", 
+    hintTitle: "Подсказка", btnHint: "Подсказка 💡", btnCheck: "Проверить", btnNext: "Далее →", 
+    retryMistakes: "Работа над ошибками 🔄", nextLevel: "Следующий уровень ⏭️", home: "На главную", 
+    locked: "Закрыто 🔒", start: "Начать", review: "Повторить", 
+    totalLabel: "Заданий", hintsLabel: "Подсказок", 
+    perfect: "Отлично! Уровень пройден!", mistakes: "Есть ошибки. Давай их повторим.",
+    titleA0: "Начальный уровень", titleA1: "Базовый уровень"
+  }
 };
 
-/* ================= CURRICULUM (Generated 2 Paths x 10 Levels) ================= */
-const A0_TITLES = ["Алфавит 1", "Алфавит 2", "Приветствия", "Знакомство", "Числа 1-5", "Числа 6-10", "Цвета", "Семья", "Еда", "Напитки"];
-const A1_TITLES = ["Глаголы 1", "Глаголы 2", "Местоимения", "Города", "Время", "Дни недели", "Погода", "Одежда", "Транспорт", "Профессии"];
+/* ================= CURRICULUM ================= */
+const A0_TITLES = ["Алфавит", "Приветствия", "Числа", "Цвета", "Семья", "Еда", "Напитки", "Животные", "Дом", "Одежда"];
+const A1_TITLES = ["Глаголы", "Местоимения", "Города", "Время", "Дни недели", "Погода", "Транспорт", "Профессии", "Чувства", "Путешествия"];
 
 const CURRICULUM = { A0: [], A1: [] };
 
-// دالة توليد مستويات A0
 for(let i=1; i<=10; i++) {
   CURRICULUM.A0.push({
     id: `A0-${i}`, path: "A0", index: i, icon: i.toString(),
     title: A0_TITLES[i-1],
     questions: [
-      { q: `Базовый вопрос ${i}: Что означает 'Привет'?`, options: ["Пока", "Привет", "Спасибо", "Да"], answer: 1, hint: { ar: "تحية", en: "Greeting", ru: "Приветствие" } },
-      { q: `Базовый вопрос ${i}: Выбери 'Да'`, options: ["Нет", "Да", "Может", "Тоже"], answer: 1, hint: { ar: "عكس لا", en: "Opposite of no", ru: "Противоположность 'Нет'" } },
-      { q: `Базовый вопрос ${i}: Как сказать '1'?`, options: ["Один", "Два", "Три", "Четыре"], answer: 0, hint: { ar: "رقم واحد", en: "Number one", ru: "Первое число" } }
+      { target: "телефон", options: ["какой", "какая", "какое"], answer: 0, hint: { ar: "مذكر (ينتهي بحرف ساكن)", en: "Masculine (ends in consonant)", ru: "Мужской род (согласная)" } },
+      { target: "книга", options: ["какой", "какая", "какое"], answer: 1, hint: { ar: "مؤنث (ينتهي بـ А)", en: "Feminine (ends in А)", ru: "Женский род (на А)" } },
+      { target: "окно", options: ["какой", "какая", "какое"], answer: 2, hint: { ar: "محايد (ينتهي بـ О)", en: "Neuter (ends in О)", ru: "Средний род (на О)" } },
+      { target: "стол", options: ["какой", "какая", "какое"], answer: 0, hint: { ar: "مذكر", en: "Masculine", ru: "Мужской род" } },
+      { target: "машина", options: ["какой", "какая", "какое"], answer: 1, hint: { ar: "مؤنث", en: "Feminine", ru: "Женский род" } }
     ]
   });
 }
 
-// دالة توليد مستويات A1 (أصعب قليلاً)
 for(let i=1; i<=10; i++) {
   CURRICULUM.A1.push({
     id: `A1-${i}`, path: "A1", index: i, icon: i.toString(),
     title: A1_TITLES[i-1],
     questions: [
-      { q: `Вопрос A1-${i}: Я ___ в Москву.`, options: ["еду", "иду", "лечу", "бегу"], answer: 0, hint: { ar: "السفر بمركبة", en: "Travel by vehicle", ru: "Поездка на транспорте" } },
-      { q: `Вопрос A1-${i}: Какой род у слова 'КНИГА'?`, options: ["ОН", "ОНА", "ОНО"], answer: 1, hint: { ar: "ينتهي بحرف А", en: "Ends with A", ru: "Заканчивается на А" } },
-      { q: `Вопрос A1-${i}: Вчера я ___ книгу.`, options: ["читаю", "читал", "буду читать", "читать"], answer: 1, hint: { ar: "الماضي", en: "Past tense", ru: "Прошедшее время" } }
+      { target: "Москву", options: ["еду", "иду", "лечу"], answer: 0, hint: { ar: "السفر بمركبة", en: "Travel by vehicle", ru: "Поездка на транспорте" } },
+      { target: "книгу", options: ["читаю", "читал", "буду читать"], answer: 1, hint: { ar: "حدث في الماضي", en: "Happened in the past", ru: "Прошедшее время" } },
+      { target: "пальто", options: ["ОН", "ОНА", "ОНО"], answer: 2, hint: { ar: "محايد", en: "Neuter", ru: "Средний род" } },
+      { target: "говорит", options: ["Она", "Он", "Они"], answer: 0, hint: { ar: "ضمير الغائب المفرد المؤنث", en: "Third person singular feminine", ru: "3-е лицо, ед.ч. женский" } },
+      { target: "воду", options: ["пить", "есть", "спать"], answer: 0, hint: { ar: "عند العش", en: "When thirsty", ru: "Когда хочешь пить" } }
     ]
   });
 }
-
-const ALL_LEVELS = [...CURRICULUM.A0, ...CURRICULUM.A1];
 
 /* ================= STATE ================= */
 let currentLang = 'ar';
@@ -216,7 +243,7 @@ let totalHints = 0;
 let mistakesList = [];
 let isReviewMode = false;
 
-let progress = JSON.parse(localStorage.getItem('hadi_academy_progress')) || {};
+let progress = JSON.parse(localStorage.getItem('hadi_academy_progress_v3')) || {};
 
 /* ================= RENDER LOGIC ================= */
 function init() {
@@ -230,17 +257,18 @@ function renderPaths() {
   document.getElementById('resultsScreen').style.display = 'none';
 
   const ui = UI_TEXT[currentLang];
+  document.getElementById('titleA0').textContent = ui.titleA0;
+  document.getElementById('titleA1').textContent = ui.titleA1;
+  
   document.getElementById('levelsA0').innerHTML = '';
   document.getElementById('levelsA1').innerHTML = '';
 
-  // Render A0
   CURRICULUM.A0.forEach((lvl, idx) => {
     const isUnlocked = idx === 0 || progress[CURRICULUM.A0[idx-1].id];
     const isDone = progress[lvl.id];
     document.getElementById('levelsA0').appendChild(createLevelNode(lvl, isUnlocked, isDone, ui));
   });
 
-  // Render A1 (Locked until A0 is complete)
   const a1Unlocked = progress['A0-10'];
   document.getElementById('pathA1').style.display = a1Unlocked ? 'block' : 'none';
   
@@ -267,7 +295,7 @@ function createLevelNode(lvl, isUnlocked, isDone, ui) {
 
 function startLevel(levelObj) {
   activeLevel = levelObj;
-  questionsToAsk = [...levelObj.questions]; // نسخ الأسئلة
+  questionsToAsk = [...levelObj.questions]; 
   currentQIndex = 0;
   totalHints = 0;
   mistakesList = [];
@@ -287,7 +315,12 @@ function renderQuestion() {
 
   document.getElementById('questionCounter').textContent = `${currentQIndex + 1} / ${questionsToAsk.length}`;
   document.getElementById('progressFill').style.width = `${(currentQIndex / questionsToAsk.length) * 100}%`;
-  document.getElementById('questionText').textContent = qData.q;
+  
+  // هنا دمجنا النص مع الكلمة
+  const speakIcon = `<button class="speak-btn" onclick="speakWord('${qData.target}')">🔊</button>`;
+  document.getElementById('questionText').innerHTML = `
+    ${ui.instChoose} <span class="target-word">${qData.target}</span> ${speakIcon}؟
+  `;
 
   const optionsContainer = document.getElementById('optionsContainer');
   optionsContainer.innerHTML = '';
@@ -308,6 +341,13 @@ function renderQuestion() {
 
   selectedOption = null;
   isAnswered = false;
+}
+
+// دالة النطق الصوتي
+function speakWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'ru-RU';
+  window.speechSynthesis.speak(utterance);
 }
 
 function selectOption(btn, index) {
@@ -339,7 +379,6 @@ function checkAnswer() {
     else if (idx === selectedOption) btn.classList.add('wrong');
   });
 
-  // إذا أخطأ، نضيف السؤال لقائمة الأخطاء (إذا لم يكن في وضع المراجعة)
   if (selectedOption !== qData.answer && !isReviewMode) {
     mistakesList.push(qData);
   }
@@ -367,10 +406,9 @@ function showResults() {
   const ui = UI_TEXT[currentLang];
   const isPerfect = mistakesList.length === 0;
 
-  // إذا كان وضع مراجعة أخطاء وانتهى، يعتبر المستوى مكتملاً
   if(isReviewMode || isPerfect) {
     progress[activeLevel.id] = true;
-    localStorage.setItem('hadi_academy_progress', JSON.stringify(progress));
+    localStorage.setItem('hadi_academy_progress_v3', JSON.stringify(progress));
   }
 
   document.getElementById('resIcon').textContent = isPerfect ? '🏆' : '📝';
@@ -390,7 +428,7 @@ function showResults() {
     document.getElementById('mistakeText').textContent = ui.mistakes;
     btnRetry.style.display = 'flex';
     btnRetry.textContent = `${ui.retryMistakes} (${mistakesList.length})`;
-    btnNextLvl.style.display = 'none'; // لا يفتح المستوى التالي حتى يراجع
+    btnNextLvl.style.display = 'none'; 
   } else {
     mistakeBox.style.display = 'none';
     btnRetry.style.display = 'none';
@@ -413,13 +451,13 @@ function startMistakesReview() {
 
 function goToNextLevel() {
   const path = activeLevel.path;
-  const nextIdx = activeLevel.index; // لأن الفهرس يبدأ من 1، فالمستوى التالي هو الفهرس الحالي
+  const nextIdx = activeLevel.index; 
   
   let nextLevel = null;
   if (path === 'A0' && nextIdx < 10) {
     nextLevel = CURRICULUM.A0[nextIdx];
   } else if (path === 'A0' && nextIdx === 10) {
-    goHome(); // فتح A1 تلقائياً في الرئيسية
+    goHome(); 
     return;
   } else if (path === 'A1' && nextIdx < 10) {
     nextLevel = CURRICULUM.A1[nextIdx];
@@ -447,6 +485,8 @@ function setLang(lang) {
     renderPaths();
   } else if (document.getElementById('resultsScreen').style.display === 'block') {
     showResults();
+  } else if (document.getElementById('quizScreen').style.display === 'flex' && !isAnswered) {
+    renderQuestion(); 
   }
 }
 
