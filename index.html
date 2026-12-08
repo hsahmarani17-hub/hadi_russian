@@ -110,37 +110,120 @@ body{background:var(--bg);color:var(--txt);min-height:100vh;font-family:'Cairo',
 <script>
 const TXT={
 ar:{hintT:"تلميح",bhint:"تلميح 💡",bchk:"تحقق",bnxt:"التالي →",bretry:"مراجعة الأخطاء 🔄",bnext:"المستوى التالي ⏭️",home:"الرئيسية",lck:"مقفل 🔒",str:"ابدأ",rev:"مراجعة",stotl:"الأسئلة",shntl:"التلميحات",perf:"ممتاز! أتقنت المستوى",mist:"لقد أخطأت في بعض الأسئلة، لنراجعها.",tA0:"المستوى المبتدئ (A0)",tA1:"المستوى الأساسي (A1)"},
-en:{hintT:"Hint",bhint:"Hint 💡",bchk:"Check",bnxt:"Next →",bretry:"Review Errors 🔄",bnext:"Next Level ⏭️",home:"Home",lck:"Locked 🔒",str:"Start",rev:"Review",stotl:"Questions",shntl:"Hints",perf:"Perfect! Level Mastered",mist:"You made mistakes. Let's review.",tA0:"Beginner (A0)",tA1:"Basic (A1)"},
-ru:{hintT:"Подсказка",bhint:"Подсказка 💡",bchk:"Проверить",bnxt:"Далее →",bretry:"Работа над ошибками 🔄",bnext:"Следующий уровень ⏭️",home:"На главную",lck:"Закрыто 🔒",str:"Начать",rev:"Повторить",stotl:"Заданий",shntl:"Подсказок",perf:"Отлично! Уровень пройден",mist:"Есть ошибки. Повторим.",tA0:"Начальный (A0)",tA1:"Базовый (A1)"}
+en:{hintT:"Hint",bhint:"Hint 💡",bchk:"Check",bnxt:"Next →",bretry:"Review Errors 🔄",bnext:"Next Level ⏭️",home:"Home",lck:"Locked 🔒",str:"Start",rev:"Review",stotl:"Questions",shntl:"Hints",perf:"Perfect! Mastered",mist:"Some mistakes. Let's review.",tA0:"Beginner (A0)",tA1:"Basic (A1)"},
+ru:{hintT:"Подсказка",bhint:"Подсказка 💡",bchk:"Проверить",bnxt:"Далее →",bretry:"Работа над ошибками 🔄",bnext:"Следующий уровень ⏭️",home:"На главную",lck:"Закрыто 🔒",str:"Начать",rev:"Повторить",stotl:"Заданий",shntl:"Подсказок",perf:"Отлично!",mist:"Есть ошибки.",tA0:"Начальный (A0)",tA1:"Базовый (A1)"}
 };
 const C={
 A0:[
-{id:1,i:"1",t:"التحيات",qs:[{q:"كيف تقول مرحباً؟",tx:"___! Как дела?",o:["Привет","Пока","Спасибо"],a:0,h:"تحية غير رسمية."},{q:"ماذا تعني؟",tx:"Доброе утро",o:["مساء الخير","صباح الخير","وداعاً"],a:1,h:"تبدأ بها يومك."},{q:"كيف تقول وداعاً؟",tx:"___!",o:["Привет","Пока","Да"],a:1,h:"عكس مرحباً."}]},
-{id:2,i:"2",t:"التعريف",qs:[{q:"أكمل: اسمي هادي",tx:"Меня ___ Хади.",o:["зовут","живу","люблю"],a:0,h:"فعل يُدعى."},{q:"ماذا يعني؟",tx:"Как тебя зовут?",o:["من أين أنت؟","ما اسمك؟","كم عمرك؟"],a:1,h:"سؤال عن الاسم."},{q:"أكمل: أنا من سوريا",tx:"Я ___ Сирии.",o:["из","в","на"],a:0,h:"حرف الجر للأصل."}]},
-{id:3,i:"3",t:"الأرقام",qs:[{q:"اختر 1",tx:"___",o:["Один","Два","Три"],a:0,h:"الرقم الأول."},{q:"ماذا يعني؟",tx:"Пять",o:["4","5","6"],a:1,h:"أصابع اليد."},{q:"اختر 10",tx:"___",o:["Восемь","Девять","Десять"],a:2,h:"آخر رقم."}]},
-{id:4,i:"4",t:"الألوان",qs:[{q:"ماذا يعني؟",tx:"Красный",o:["أزرق","أحمر","أخضر"],a:1,h:"لون الدم."},{q:"كيف تقول أبيض؟",tx:"___",o:["Белый","Черный","Синий"],a:0,h:"لون الثلج."},{q:"ماذا يعني؟",tx:"Зеленый",o:["أصفر","أخضر","أسود"],a:1,h:"لون العشب."}]},
-{id:5,i:"5",t:"العائلة",qs:[{q:"ماذا تعني؟",tx:"Мама",o:["أب","أم","أخت"],a:1,h:"الأنثى."},{q:"كيف تقول أخ؟",tx:"___",o:["Брат","Сестра","Папа"],a:0,h:"ذكر."},{q:"ماذا تعني؟",tx:"Семья",o:["عائلة","بيت","صديق"],a:0,h:"تجمع الأقارب."}]},
-{id:6,i:"6",t:"الطعام",qs:[{q:"ماذا تعني؟",tx:"Хлеб",o:["ماء","خبز","لحم"],a:1,h:"من الدقيق."},{q:"كيف تقول تفاحة؟",tx:"___",o:["Яблоко","Молоко","Сыр"],a:0,h:"فاكهة."},{q:"ماذا تعني؟",tx:"Мясо",o:["سمك","لحم","دجاج"],a:1,h:"بروتين."}]},
-{id:7,i:"7",t:"المشروبات",qs:[{q:"ماذا تعني؟",tx:"Вода",o:["شاي","قهوة","ماء"],a:2,h:"سائل شفاف."},{q:"كيف تقول شاي؟",tx:"___",o:["Чай","Кофе","Сок"],a:0,h:"مشروب ساخن."},{q:"ماذا تعني؟",tx:"Молоко",o:["حليب","عصير","نبيذ"],a:0,h:"لونه أبيض."}]},
-{id:8,i:"8",t:"الحيوانات",qs:[{q:"ماذا تعني؟",tx:"Собака",o:["قطة","كلب","حصان"],a:1,h:"صديق الإنسان."},{q:"كيف تقول قطة؟",tx:"___",o:["Кошка","Птица","Рыба"],a:0,h:"مياو."},{q:"ماذا تعني؟",tx:"Птица",o:["سمكة","طائر","بقرة"],a:1,h:"تطير."}]},
-{id:9,i:"9",t:"المنزل",qs:[{q:"ماذا تعني؟",tx:"Дом",o:["سيارة","منزل","شارع"],a:1,h:"تسكن فيه."},{q:"كيف تقول باب؟",tx:"___",o:["Окно","Дверь","Стол"],a:1,h:"مدخل."},{q:"ماذا تعني؟",tx:"Окно",o:["نافذة","كرسي","سرير"],a:0,h:"نرى منه."}]},
-{id:10,i:"10",t:"الملابس",qs:[{q:"ماذا تعني؟",tx:"Рубашка",o:["بنطال","قميص","حذاء"],a:1,h:"ملابس علوية."},{q:"كيف تقول حذاء؟",tx:"___",o:["Обувь","Шапка","Куртка"],a:0,h:"في قدمك."},{q:"ماذا تعني؟",tx:"Пальто",o:["معطف","قبعة","جوارب"],a:0,h:"شتوية."}]}
+{id:1,i:"1",t:"التحيات",qs:[
+{q:{ar:"كيف تقول مرحباً؟",en:"How to say hello?",ru:"Как сказать привет?"},tx:"___! Как дела?",o:["Привет","Пока","Спасибо"],a:0,h:{ar:"تحية.",en:"Greeting.",ru:"Приветствие."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Доброе утро",o:["مساء الخير","صباح الخير","وداعاً"],a:1,h:{ar:"تبدأ بها يومك.",en:"Start of day.",ru:"Начало дня."}},
+{q:{ar:"كيف تقول وداعاً؟",en:"How to say goodbye?",ru:"Как сказать пока?"},tx:"___!",o:["Привет","Пока","Да"],a:1,h:{ar:"عكس مرحباً.",en:"Opposite of hello.",ru:"Не привет."}}
+]},
+{id:2,i:"2",t:"التعريف",qs:[
+{q:{ar:"أكمل: اسمي هادي",en:"Complete: My name is Hadi",ru:"Меня зовут Хади"},tx:"Меня ___ Хади.",o:["зовут","живу","люблю"],a:0,h:{ar:"يُدعى.",en:"Called.",ru:"Зовут."}},
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Как тебя зовут?",o:["من أين أنت؟","ما اسمك؟","كم عمرك؟"],a:1,h:{ar:"سؤال اسم.",en:"Name question.",ru:"Вопрос имени."}},
+{q:{ar:"أكمل: أنا من سوريا",en:"Complete: I am from Syria",ru:"Я из Сирии"},tx:"Я ___ Сирии.",o:["из","в","на"],a:0,h:{ar:"للأصل.",en:"Origin.",ru:"Откуда."}}
+]},
+{id:3,i:"3",t:"الأرقام",qs:[
+{q:{ar:"اختر 1",en:"Choose 1",ru:"Выбери 1"},tx:"___",o:["Один","Два","Три"],a:0,h:{ar:"الأول.",en:"First.",ru:"Первое."}},
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Пять",o:["4","5","6"],a:1,h:{ar:"أصابع.",en:"Fingers.",ru:"Пальцы."}},
+{q:{ar:"اختر 10",en:"Choose 10",ru:"Выбери 10"},tx:"___",o:["Восемь","Девять","Десять"],a:2,h:{ar:"الأخير.",en:"Last.",ru:"Последнее."}}
+]},
+{id:4,i:"4",t:"الألوان",qs:[
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Красный",o:["أزرق","أحمر","أخضر"],a:1,h:{ar:"الدم.",en:"Blood.",ru:"Кровь."}},
+{q:{ar:"كيف تقول أبيض؟",en:"How to say white?",ru:"Как сказать белый?"},tx:"___",o:["Белый","Черный","Синий"],a:0,h:{ar:"الثلج.",en:"Snow.",ru:"Снег."}},
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Зеленый",o:["أصفر","أخضر","أسود"],a:1,h:{ar:"العشب.",en:"Grass.",ru:"Трава."}}
+]},
+{id:5,i:"5",t:"العائلة",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Мама",o:["أب","أم","أخت"],a:1,h:{ar:"الأنثى.",en:"Female.",ru:"Женщина."}},
+{q:{ar:"كيف تقول أخ؟",en:"How to say brother?",ru:"Как сказать брат?"},tx:"___",o:["Брат","Сестра","Папа"],a:0,h:{ar:"ذكر.",en:"Male.",ru:"Мужчина."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Семья",o:["عائلة","بيت","صديق"],a:0,h:{ar:"أقارب.",en:"Relatives.",ru:"Родные."}}
+]},
+{id:6,i:"6",t:"الطعام",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Хлеб",o:["ماء","خبز","لحم"],a:1,h:{ar:"دقيق.",en:"Flour.",ru:"Мука."}},
+{q:{ar:"كيف تقول تفاحة؟",en:"How to say apple?",ru:"Как сказать яблоко?"},tx:"___",o:["Яблоко","Молоко","Сыр"],a:0,h:{ar:"فاكهة.",en:"Fruit.",ru:"Фрукт."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Мясо",o:["سمك","لحم","دجاج"],a:1,h:{ar:"بروتين.",en:"Protein.",ru:"Белок."}}
+]},
+{id:7,i:"7",t:"المشروبات",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Вода",o:["شاي","قهوة","ماء"],a:2,h:{ar:"شفاف.",en:"Clear.",ru:"Прозрачная."}},
+{q:{ar:"كيف تقول شاي؟",en:"How to say tea?",ru:"Как сказать чай?"},tx:"___",o:["Чай","Кофе","Сок"],a:0,h:{ar:"ساخن.",en:"Hot.",ru:"Горячий."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Молоко",o:["حليب","عصير","نبيذ"],a:0,h:{ar:"أبيض.",en:"White.",ru:"Белое."}}
+]},
+{id:8,i:"8",t:"الحيوانات",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Собака",o:["قطة","كلب","حصان"],a:1,h:{ar:"وفي.",en:"Loyal.",ru:"Верный."}},
+{q:{ar:"كيف تقول قطة؟",en:"How to say cat?",ru:"Как сказать кошка?"},tx:"___",o:["Кошка","Птица","Рыба"],a:0,h:{ar:"مياو.",en:"Meow.",ru:"Мяу."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Птица",o:["سمكة","طائر","بقرة"],a:1,h:{ar:"تطير.",en:"Flies.",ru:"Летает."}}
+]},
+{id:9,i:"9",t:"المنزل",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Дом",o:["سيارة","منزل","شارع"],a:1,h:{ar:"تسكن.",en:"Live.",ru:"Живешь."}},
+{q:{ar:"كيف تقول باب؟",en:"How to say door?",ru:"Как сказать дверь?"},tx:"___",o:["Окно","Дверь","Стол"],a:1,h:{ar:"مدخل.",en:"Entrance.",ru:"Вход."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Окно",o:["نافذة","كرسي","سرير"],a:0,h:{ar:"نرى.",en:"See.",ru:"Видим."}}
+]},
+{id:10,i:"10",t:"الملابس",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Рубашка",o:["بنطال","قميص","حذاء"],a:1,h:{ar:"علوي.",en:"Top.",ru:"Верхняя."}},
+{q:{ar:"كيف تقول حذاء؟",en:"How to say shoes?",ru:"Как сказать обувь?"},tx:"___",o:["Обувь","Шапка","Куртка"],a:0,h:{ar:"قدم.",en:"Foot.",ru:"Нога."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Пальто",o:["معطف","قبعة","جوارب"],a:0,h:{ar:"شتاء.",en:"Winter.",ru:"Зима."}}
+]}
 ],
 A1:[
-{id:11,i:"1",t:"الأفعال",qs:[{q:"أكمل: أنا أقرأ",tx:"Я ___ книгу.",o:["читаю","читаешь","читает"],a:0,h:"الضمير Я."},{q:"أكمل: هو يكتب",tx:"Он ___ письмо.",o:["пишу","пишет","пишут"],a:1,h:"الضمير Он."},{q:"ماذا تعني؟",tx:"говорить",o:["يتحدث","يسمع","يرى"],a:0,h:"التواصل."}]},
-{id:12,i:"2",t:"الوقت",qs:[{q:"ماذا تعني؟",tx:"Сейчас",o:["غداً","الآن","أمس"],a:1,h:"هذه اللحظة."},{q:"كيف تقول ساعة؟",tx:"___",o:["Час","День","Год"],a:0,h:"60 دقيقة."},{q:"أكمل: الثالثة",tx:"Три ___",o:["часа","минуты","секунды"],a:0,h:"جمع ساعة."}]},
-{id:13,i:"3",t:"الأسبوع",qs:[{q:"ماذا يعني؟",tx:"Понедельник",o:["الجمعة","الاثنين","الأحد"],a:1,h:"أول عمل."},{q:"كيف تقول الجمعة؟",tx:"___",o:["Пятница","Суббота","Среда"],a:0,h:"آخر عمل."},{q:"ماذا يعني؟",tx:"Воскресенье",o:["السبت","الأحد","الثلاثاء"],a:1,h:"عطلة."}]},
-{id:14,i:"4",t:"الطقس",qs:[{q:"ماذا تعني؟",tx:"Солнце",o:["مطر","شمس","ثلج"],a:1,h:"الضوء."},{q:"كيف تقول بارد؟",tx:"___",o:["Холодно","Жарко","Ветрено"],a:0,h:"عكس حار."},{q:"ماذا تعني؟",tx:"Дождь",o:["ثلج","رياح","مطر"],a:2,h:"من السحاب."}]},
-{id:15,i:"5",t:"المواصلات",qs:[{q:"ماذا تعني؟",tx:"Машина",o:["طائرة","سيارة","قطار"],a:1,h:"الطريق."},{q:"كيف تقول قطار؟",tx:"___",o:["Поезд","Самолет","Автобус"],a:0,h:"قضبان."},{q:"ماذا تعني؟",tx:"Самолет",o:["سفينة","دراجة","طائرة"],a:2,h:"السماء."}]},
-{id:16,i:"6",t:"المدينة",qs:[{q:"ماذا تعني؟",tx:"Город",o:["قرية","مدينة","شارع"],a:1,h:"كبيرة."},{q:"كيف تقول شارع؟",tx:"___",o:["Улица","Дом","Площадь"],a:0,h:"نمشي فيه."},{q:"ماذا تعني؟",tx:"Магазин",o:["مدرسة","مستشفى","متجر"],a:2,h:"نشتري منه."}]},
-{id:17,i:"7",t:"الجسم",qs:[{q:"ماذا تعني؟",tx:"Голова",o:["يد","رأس","قدم"],a:1,h:"تفكر بها."},{q:"كيف تقول عين؟",tx:"___",o:["Глаз","Рот","Нос"],a:0,h:"ترى بها."},{q:"ماذا تعني؟",tx:"Рука",o:["رجل","يد","أذن"],a:1,h:"نكتب بها."}]},
-{id:18,i:"8",t:"الألوان 2",qs:[{q:"ماذا يعني؟",tx:"Оранжевый",o:["برتقالي","وردي","بني"],a:0,h:"لون فاكهة."},{q:"كيف تقول رمادي؟",tx:"___",o:["Серый","Коричневый","Фиолетовый"],a:0,h:"بين أبيض وأسود."},{q:"ماذا يعني؟",tx:"Розовый",o:["أحمر","وردي","أصفر"],a:1,h:"لون الزهور."}]},
-{id:19,i:"9",t:"الهوايات",qs:[{q:"ماذا تعني؟",tx:"Спорт",o:["رياضة","موسيقى","قراءة"],a:0,h:"حركة."},{q:"كيف تقول كتاب؟",tx:"___",o:["Книга","Фильм","Игра"],a:0,h:"نقرأه."},{q:"ماذا تعني؟",tx:"Музыка",o:["رسم","موسيقى","رقص"],a:1,h:"نسمعها."}]},
-{id:20,i:"10",t:"السفر",qs:[{q:"ماذا تعني؟",tx:"Билет",o:["حقيبة","تذكرة","جواز"],a:1,h:"ندخل بها."},{q:"كيف تقول فندق؟",tx:"___",o:["Отель","Аэропорт","Вокзал"],a:0,h:"نسكن فيه."},{q:"ماذا تعني؟",tx:"Чемодан",o:["حقيبة سفر","خريطة","كاميرا"],a:0,h:"نضع الملابس."}]}
+{id:11,i:"1",t:"الأفعال",qs:[
+{q:{ar:"أكمل: أنا أقرأ",en:"I read",ru:"Я читаю"},tx:"Я ___ книгу.",o:["читаю","читаешь","читает"],a:0,h:{ar:"أنا.",en:"I.",ru:"Я."}},
+{q:{ar:"أكمل: هو يكتب",en:"He writes",ru:"Он пишет"},tx:"Он ___ письмо.",o:["пишу","пишет","пишут"],a:1,h:{ar:"هو.",en:"He.",ru:"Он."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"говорить",o:["يتحدث","يسمع","يرى"],a:0,h:{ar:"كلام.",en:"Speech.",ru:"Речь."}}
+]},
+{id:12,i:"2",t:"الوقت",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Сейчас",o:["غداً","الآن","أمس"],a:1,h:{ar:"اللحظة.",en:"Moment.",ru:"Сейчас."}},
+{q:{ar:"كيف تقول ساعة؟",en:"How to say hour?",ru:"Как сказать час?"},tx:"___",o:["Час","День","Год"],a:0,h:{ar:"60 دقيقة.",en:"60 min.",ru:"60 минут."}},
+{q:{ar:"أكمل: الثالثة",en:"Three hours",ru:"Три часа"},tx:"Три ___",o:["часа","минуты","секунды"],a:0,h:{ar:"جمع.",en:"Plural.",ru:"Множественное."}}
+]},
+{id:13,i:"3",t:"الأسبوع",qs:[
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Понедельник",o:["الجمعة","الاثنين","الأحد"],a:1,h:{ar:"عمل.",en:"Work.",ru:"Работа."}},
+{q:{ar:"كيف تقول الجمعة؟",en:"How to say Friday?",ru:"Как сказать пятница?"},tx:"___",o:["Пятница","Суббота","Среда"],a:0,h:{ar:"نهاية.",en:"End.",ru:"Конец."}},
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Воскресенье",o:["السبت","الأحد","الثلاثاء"],a:1,h:{ar:"عطلة.",en:"Holiday.",ru:"Выходной."}}
+]},
+{id:14,i:"4",t:"الطقس",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Солнце",o:["مطر","شمس","ثلج"],a:1,h:{ar:"ضوء.",en:"Light.",ru:"Свет."}},
+{q:{ar:"كيف تقول بارد؟",en:"How to say cold?",ru:"Как сказать холодно?"},tx:"___",o:["Холодно","Жарко","Ветрено"],a:0,h:{ar:"عكس حار.",en:"Not hot.",ru:"Не жарко."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Дождь",o:["ثلج","رياح","مطر"],a:2,h:{ar:"سحاب.",en:"Clouds.",ru:"Облака."}}
+]},
+{id:15,i:"5",t:"المواصلات",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Машина",o:["طائرة","سيارة","قطار"],a:1,h:{ar:"طريق.",en:"Road.",ru:"Дорога."}},
+{q:{ar:"كيف تقول قطار؟",en:"How to say train?",ru:"Как сказать поезд?"},tx:"___",o:["Поезд","Самолет","Автобус"],a:0,h:{ar:"قضبان.",en:"Rails.",ru:"Рельсы."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Самолет",o:["سفينة","دراجة","طائرة"],a:2,h:{ar:"سماء.",en:"Sky.",ru:"Небо."}}
+]},
+{id:16,i:"6",t:"المدينة",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Город",o:["قرية","مدينة","شارع"],a:1,h:{ar:"كبيرة.",en:"Big.",ru:"Большой."}},
+{q:{ar:"كيف تقول شارع؟",en:"How to say street?",ru:"Как сказать улица?"},tx:"___",o:["Улица","Дом","Площадь"],a:0,h:{ar:"نمشي.",en:"Walk.",ru:"Идем."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Магазин",o:["مدرسة","مستشفى","متجر"],a:2,h:{ar:"شراء.",en:"Buy.",ru:"Покупка."}}
+]},
+{id:17,i:"7",t:"الجسم",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Голова",o:["يد","رأس","قدم"],a:1,h:{ar:"تفكير.",en:"Think.",ru:"Думать."}},
+{q:{ar:"كيف تقول عين؟",en:"How to say eye?",ru:"Как сказать глаз?"},tx:"___",o:["Глаз","Рот","Нос"],a:0,h:{ar:"نرى.",en:"See.",ru:"Видим."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Рука",o:["رجل","يد","أذن"],a:1,h:{ar:"نكتب.",en:"Write.",ru:"Пишем."}}
+]},
+{id:18,i:"8",t:"الألوان 2",qs:[
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Оранжевый",o:["برتقالي","وردي","بني"],a:0,h:{ar:"فاكهة.",en:"Fruit.",ru:"Фрукт."}},
+{q:{ar:"كيف تقول رمادي؟",en:"How to say gray?",ru:"Как сказать серый?"},tx:"___",o:["Серый","Коричневый","Фиолетовый"],a:0,h:{ar:"بين أبيض وأسود.",en:"Between white and black.",ru:"Между белым и черным."}},
+{q:{ar:"ماذا يعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Розовый",o:["أحمر","وردي","أصفر"],a:1,h:{ar:"زهور.",en:"Flowers.",ru:"Цветы."}}
+]},
+{id:19,i:"9",t:"الهوايات",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Спорт",o:["رياضة","موسيقى","قراءة"],a:0,h:{ar:"حركة.",en:"Movement.",ru:"Движение."}},
+{q:{ar:"كيف تقول كتاب؟",en:"How to say book?",ru:"Как сказать книга?"},tx:"___",o:["Книга","Фильм","Игра"],a:0,h:{ar:"نقرأ.",en:"Read.",ru:"Читаем."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Музыка",o:["رسم","موسيقى","رقص"],a:1,h:{ar:"نسمع.",en:"Listen.",ru:"Слушаем."}}
+]},
+{id:20,i:"10",t:"السفر",qs:[
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Билет",o:["حقيبة","تذكرة","جواز"],a:1,h:{ar:"ندخل.",en:"Enter.",ru:"Вход."}},
+{q:{ar:"كيف تقول فندق؟",en:"How to say hotel?",ru:"Как сказать отель?"},tx:"___",o:["Отель","Аэропорт","Вокзал"],a:0,h:{ar:"نسكن.",en:"Stay.",ru:"Живем."}},
+{q:{ar:"ماذا تعني؟",en:"What does it mean?",ru:"Что это значит?"},tx:"Чемодан",o:["حقيبة سفر","خريطة","كاميرا"],a:0,h:{ar:"ملابس.",en:"Clothes.",ru:"Одежда."}}
+]}
 ]};
-let lang='ar',aLev=null,qs=[],qIdx=0,sel=null,ansd=false,hnts=0,mist=[],isRev=false,prog=JSON.parse(localStorage.getItem('hadi_v6'))||{};
+
+let lang='ar',aLev=null,qs=[],qIdx=0,sel=null,ansd=false,hnts=0,mist=[],isRev=false,prog=JSON.parse(localStorage.getItem('hadi_vfinal'))||{};
 const T=k=>TXT[lang][k];
+
 function init(){setLang(lang)}
+
 function setLang(l){
 lang=l;
 ['ar','en','ru'].forEach(x=>document.getElementById('b-'+x).classList.toggle('act',x===l));
@@ -149,10 +232,13 @@ document.getElementById('bhint').innerText=T('bhint');document.getElementById('b
 document.getElementById('bretry').innerText=T('bretry');document.getElementById('bnext').innerText=T('bnext');
 document.getElementById('tA0').innerText=T('tA0');document.getElementById('tA1').innerText=T('tA1');
 document.getElementById('stotl').innerText=T('stotl');document.getElementById('shntl').innerText=T('shntl');
-if(document.getElementById('home').style.display!=='none') renderHome();
-else if(document.getElementById('quiz').style.display==='flex' && !ansd) renderQ();
-else if(document.getElementById('results').style.display==='block') renderRes();
+if(document.getElementById('home').style.display!=='none')renderHome();
+else if(document.getElementById('quiz').style.display==='flex'){
+if(!ansd)renderQ();
+else{document.getElementById('qtext').innerText=qs[qIdx].q[lang];document.getElementById('htxt').innerText=qs[qIdx].h[lang];}
+}else if(document.getElementById('results').style.display==='block')renderRes();
 }
+
 function renderHome(){
 document.getElementById('home').style.display='block';document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='none';
 document.getElementById('lA0').innerHTML='';document.getElementById('lA1').innerHTML='';
@@ -160,57 +246,22 @@ C.A0.forEach((l,i)=>{let u=i===0||prog[C.A0[i-1].id];let d=prog[l.id];document.g
 let u1=prog[10];document.getElementById('pA1').style.display=u1?'block':'none';
 C.A1.forEach((l,i)=>{let u=i===0?u1:prog[C.A1[i-1].id];let d=prog[l.id];document.getElementById('lA1').appendChild(mkNode(l,u,d));});
 }
+
 function mkNode(l,u,d){
 let div=document.createElement('div');div.className=`lnode ${d?'done':''} ${!u?'lck':''}`;
 div.innerHTML=`<div class="licon">${d?'✓':l.i}</div><div class="linfo"><h3>${l.i}: ${l.t}</h3><p>${!u?T('lck'):(d?T('rev'):T('str'))}</p></div>`;
 if(u)div.onclick=()=>startL(l);return div;
 }
+
 function startL(l){
 aLev=l;qs=[...l.qs];qIdx=0;hnts=0;mist=[];isRev=false;
 document.getElementById('home').style.display='none';document.getElementById('results').style.display='none';document.getElementById('quiz').style.display='flex';renderQ();
 }
+
 function renderQ(){
 let q=qs[qIdx];
 document.getElementById('qcnt').innerText=`${qIdx+1}/${qs.length}`;document.getElementById('pfill').style.width=`${(qIdx/qs.length)*100}%`;
 let s=`<button class="spk" onclick="speak('${q.tx.replace(/___/g,'')}')">🔊</button>`;
-document.getElementById('qtext').innerText=q.q;document.getElementById('tsent').innerHTML=`${q.tx} ${s}`;
+document.getElementById('qtext').innerText=q.q[lang];document.getElementById('tsent').innerHTML=`${q.tx} ${s}`;
 let oDiv=document.getElementById('opts');oDiv.innerHTML='';
-q.o.forEach((o,i)=>{let b=document.createElement('button');b.className='opt';b.innerText=o;b.onclick=()=>selO(b,i);oDiv.appendChild(b);});
-document.getElementById('hintbox').style.display='none';document.getElementById('htxt').innerText=q.h;
-document.getElementById('bhint').style.display='flex';document.getElementById('bchk').style.display='none';document.getElementById('bnxt').style.display='none';
-sel=null;ansd=false;
-}
-function speak(w){let u=new SpeechSynthesisUtterance(w);u.lang='ru-RU';window.speechSynthesis.speak(u);}
-function selO(b,i){
-if(ansd)return;document.querySelectorAll('.opt').forEach(x=>x.style.borderColor='var(--brd)');b.style.borderColor='var(--pri)';sel=i;
-document.getElementById('bhint').style.display='none';document.getElementById('bchk').style.display='flex';
-}
-function showHint(){hnts++;document.getElementById('hintbox').style.display='block';}
-function checkAns(){
-if(sel===null)return;ansd=true;let q=qs[qIdx];
-document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('correct');else if(i===sel)b.classList.add('wrong');});
-if(sel!==q.a&&!isRev)mist.push(q);
-document.getElementById('bchk').style.display='none';document.getElementById('bnxt').style.display='flex';
-}
-function nextQ(){qIdx++;if(qIdx<qs.length)renderQ();else renderRes();}
-function renderRes(){
-document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='block';
-let p=mist.length===0;
-if(isRev||p){prog[aLev.id]=true;localStorage.setItem('hadi_v6',JSON.stringify(prog));}
-document.getElementById('ricon').innerText=p?'🏆':'📝';document.getElementById('rtitle').innerText=p?T('perf'):T('home');
-document.getElementById('stot').innerText=qs.length;document.getElementById('shnt').innerText=hnts;
-if(!p&&!isRev){document.getElementById('mbox').style.display='block';document.getElementById('mtxt').innerText=T('mist');
-document.getElementById('bretry').style.display='flex';document.getElementById('bretry').innerText=`${T('bretry')} (${mist.length})`;document.getElementById('bnext').style.display='none';
-}else{document.getElementById('mbox').style.display='none';document.getElementById('bretry').style.display='none';document.getElementById('bnext').style.display='flex';document.getElementById('bnext').innerText=T('bnext');}
-}
-function reviewMistakes(){qs=[...mist];mist=[];qIdx=0;isRev=true;hnts=0;document.getElementById('results').style.display='none';document.getElementById('quiz').style.display='flex';renderQ();}
-function nextLevel(){
-let p=aLev.id<=10?'A0':'A1',idx=p==='A0'?aLev.i-1:aLev.i-1+10;let nxt=null;
-if(p==='A0'&&idx<9)nxt=C.A0[idx+1];else if(p==='A0'&&idx===9){goHome();return;}else if(p==='A1'&&idx<19)nxt=C.A1[idx-9];else{goHome();return;}
-startL(nxt);
-}
-function goHome(){document.getElementById('quiz').style.display='none';document.getElementById('results').style.display='none';document.getElementById('home').style.display='block';renderHome();}
-init();
-</script>
-</body>
-</html>
+q.o.forEach((
