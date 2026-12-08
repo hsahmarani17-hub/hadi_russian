@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hadi | Russian Trainer</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Roboto:wght@400;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Roboto:wght@400;700&display=swap');
 
   :root{
-    --bg: #f0f4f8; --card: #ffffff; --primary: #1cb0f6; --primary-dark: #1899d6;
-    --green: #58cc02; --red: #ff4b4b; --text: #3c3c3c; --muted: #777;
-    --border: #e5e5e5;
+    --bg: #f7f9fc; --card: #ffffff; --primary: #7c3aed; --primary-dark: #6d28d9;
+    --green: #22c55e; --red: #ef4444; --text: #1e293b; --muted: #64748b;
+    --border: #e2e8f0; --gold: #fbbf24;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   body{
@@ -18,204 +18,241 @@
     font-family: 'Cairo', 'Roboto', sans-serif; display:flex; flex-direction:column; align-items:center;
   }
   
-  /* Header & Language Switcher */
+  /* Header */
   .header{width:100%; background:var(--card); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100;}
-  .logo{font-size:1.5rem; font-weight:bold; color:var(--primary);}
+  .logo{font-size:1.5rem; font-weight:900; color:var(--primary); cursor:pointer;}
   .lang-switch{display:flex; gap:5px; background:var(--bg); padding:4px; border-radius:12px;}
   .lang-switch button{padding:6px 12px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; background:transparent; color:var(--muted); transition:0.3s;}
-  .lang-switch button.active{background:var(--primary); color:#fff; box-shadow:0 2px 5px rgba(28,176,246,0.3);}
-
-  /* Progress Bar */
-  .progress-container{width:100%; max-width:700px; margin:20px auto; background:#e5e5e5; border-radius:10px; height:16px; overflow:hidden;}
-  .progress-fill{height:100%; background:var(--green); width:0%; transition:width 0.4s ease; border-radius:10px;}
+  .lang-switch button.active{background:var(--primary); color:#fff;}
 
   /* Main Container */
-  .container{width:100%; max-width:700px; padding:0 20px; flex:1; display:flex; flex-direction:column;}
+  .container{width:100%; max-width:700px; padding:20px; flex:1;}
   
-  /* Question Card */
-  .question-card{background:var(--card); border-radius:20px; padding:30px; box-shadow:0 4px 15px rgba(0,0,0,0.05); margin-bottom:20px;}
-  .question-header{font-size:0.9rem; color:var(--muted); margin-bottom:15px; display:flex; justify-content:space-between;}
-  .question-text{font-size:1.4rem; font-weight:bold; margin-bottom:20px; line-height:1.5;}
-  .blank{color:var(--primary); font-weight:900; letter-spacing:2px;}
+  /* Levels Screen */
+  .levels-screen{display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-top:20px;}
+  .level-card{background:var(--card); border-radius:20px; padding:25px; box-shadow:0 4px 15px rgba(0,0,0,0.05); text-align:center; cursor:pointer; transition:0.3s; border:2px solid transparent;}
+  .level-card:hover{transform:translateY(-5px); border-color:var(--primary);}
+  .level-card.locked{opacity:0.5; cursor:not-allowed; background:#f1f5f9;}
+  .level-card.completed{border-color:var(--green);}
+  .level-icon{font-size:3rem; margin-bottom:10px;}
+  .level-title{font-size:1.2rem; font-weight:bold; margin-bottom:5px;}
+  .level-desc{font-size:0.9rem; color:var(--muted);}
+
+  /* Quiz Area */
+  .quiz-screen{display:none; flex-direction:column;}
+  .progress-container{width:100%; background:#e2e8f0; border-radius:10px; height:16px; overflow:hidden; margin-bottom:20px;}
+  .progress-fill{height:100%; background:var(--primary); width:0%; transition:width 0.4s ease; border-radius:10px;}
+  .question-card{background:var(--card); border-radius:24px; padding:30px; box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+  .question-header{font-size:0.9rem; color:var(--muted); margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;}
+  .question-text{font-size:1.8rem; font-weight:900; margin-bottom:30px; text-align:center; color:var(--text);}
   
   /* Options */
   .options{display:flex; flex-direction:column; gap:12px; margin-bottom:20px;}
-  .option{
-    padding:16px; border:2px solid var(--border); border-radius:14px; background:var(--card);
-    font-size:1.1rem; cursor:pointer; transition:0.2s; text-align:center; font-weight:bold;
-  }
-  .option:hover{border-color:var(--primary); background:#f7fcff;}
-  .option.correct{border-color:var(--green); background:#eaffd9; color:#2b7a0b;}
-  .option.wrong{border-color:var(--red); background:#ffeaea; color:#cc0000;}
+  .option{padding:18px; border:2px solid var(--border); border-radius:16px; background:var(--card); font-size:1.2rem; cursor:pointer; transition:0.2s; text-align:center; font-weight:bold;}
+  .option:hover{border-color:var(--primary); background:#f8f5ff;}
+  .option.correct{border-color:var(--green); background:#dcfce7; color:#166534;}
+  .option.wrong{border-color:var(--red); background:#fee2e2; color:#991b1b;}
   .option:disabled{cursor:not-allowed; opacity:0.8;}
 
-  /* Action Buttons */
-  .actions{display:flex; gap:10px;}
-  .btn-hint{flex:1; padding:14px; border:none; border-radius:14px; background:#fff5d6; color:#b8860b; font-weight:bold; font-size:1rem; cursor:pointer; border:2px solid #ffd700; transition:0.2s;}
-  .btn-hint:hover{background:#ffeb99;}
-  .btn-check{flex:1; padding:14px; border:none; border-radius:14px; background:var(--primary); color:#fff; font-weight:bold; font-size:1rem; cursor:pointer; transition:0.2s; display:none;}
-  .btn-check:hover{background:var(--primary-dark);}
-  .btn-next{flex:1; padding:14px; border:none; border-radius:14px; background:var(--green); color:#fff; font-weight:bold; font-size:1rem; cursor:pointer; transition:0.2s; display:none;}
-  .btn-next:hover{background:#46a302;}
+  /* Actions */
+  .actions{display:flex; gap:10px; margin-top:20px;}
+  .btn{padding:16px; border:none; border-radius:16px; font-weight:bold; font-size:1.1rem; cursor:pointer; transition:0.2s; flex:1; text-align:center;}
+  .btn-hint{background:#fef3c7; color:#92400e; border:2px solid #fcd34d;}
+  .btn-check{background:var(--primary); color:#fff; display:none;}
+  .btn-next{background:var(--green); color:#fff; display:none;}
 
   /* Hint Box */
-  .hint-box{background:#e6f7ff; border:2px solid var(--primary); padding:15px; border-radius:14px; margin-bottom:20px; display:none; animation:fadeIn 0.3s;}
-  .hint-box.show{display:block;}
+  .hint-box{background:#f8f5ff; border:2px solid var(--primary); padding:15px; border-radius:16px; margin-bottom:20px; display:none;}
+  .hint-box.show{display:block; animation:fadeIn 0.3s;}
   .hint-box h4{color:var(--primary); margin-bottom:5px;}
 
+  /* Results Screen */
+  .results-screen{display:none; text-align:center; padding:40px 20px; background:var(--card); border-radius:24px; box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+  .results-title{font-size:2rem; font-weight:900; color:var(--primary); margin-bottom:10px;}
+  .results-sub{color:var(--muted); margin-bottom:30px;}
+  .stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:30px;}
+  .stat-box{background:var(--bg); padding:20px; border-radius:16px;}
+  .stat-num{font-size:2rem; font-weight:900; color:var(--primary);}
+  .stat-label{font-size:0.9rem; color:var(--muted);}
+
   @keyframes fadeIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
-  
-  /* Footer */
   .footer{text-align:center; padding:20px; color:var(--muted); font-size:0.9rem;}
 </style>
 </head>
 <body>
 
-<!-- Header -->
 <div class="header">
-  <div class="logo">Hadi 🎓</div>
+  <div class="logo" onclick="goHome()">Hadi 🎓</div>
   <div class="lang-switch">
     <button id="btn-ar" onclick="setLang('ar')">عربي</button>
     <button id="btn-en" onclick="setLang('en')">EN</button>
-    <button id="btn-fr" onclick="setLang('fr')">FR</button>
     <button id="btn-ru" onclick="setLang('ru')">РУ</button>
   </div>
 </div>
 
 <div class="container">
-  <!-- Progress -->
-  <div class="progress-container">
-    <div class="progress-fill" id="progressFill"></div>
+  <!-- LEVELS SCREEN -->
+  <div id="levelsScreen" class="levels-screen"></div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="quiz-screen">
+    <div class="progress-container">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="question-card">
+      <div class="question-header">
+        <span id="levelTitle"></span>
+        <button onclick="goHome()" style="background:none; border:none; color:var(--muted); cursor:pointer; text-decoration:underline;" id="backBtn">رجوع</button>
+        <span id="questionCounter"></span>
+      </div>
+      
+      <!-- السؤال بالروسية فقط -->
+      <div class="question-text" id="questionText"></div>
+      
+      <div class="hint-box" id="hintBox">
+        <h4 id="hintTitle">تلميح 💡</h4>
+        <p id="hintText"></p>
+      </div>
+
+      <div class="options" id="optionsContainer"></div>
+
+      <div class="actions">
+        <button class="btn btn-hint" id="btnHint" onclick="showHint()">تلميح</button>
+        <button class="btn btn-check" id="btnCheck" onclick="checkAnswer()">تحقق</button>
+        <button class="btn btn-next" id="btnNext" onclick="nextQuestion()">التالي →</button>
+      </div>
+    </div>
   </div>
 
-  <!-- Quiz Area -->
-  <div class="question-card" id="quizArea">
-    <div class="question-header">
-      <span id="levelTitle">Уровень 1</span>
-      <span id="questionCounter">1 / 5</span>
+  <!-- RESULTS SCREEN -->
+  <div id="resultsScreen" class="results-screen">
+    <div style="font-size:4rem; margin-bottom:10px;">🏆</div>
+    <h2 class="results-title" id="resTitle">Поздравляем!</h2>
+    <p class="results-sub" id="resSub">Вы отлично справились!</p>
+    
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label" id="statTotalLabel">Заданий</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statHints">0</div>
+        <div class="stat-label" id="statHintsLabel">Подсказок</div>
+      </div>
     </div>
     
-    <div class="question-text" id="questionText">
-      <!-- Question goes here -->
-    </div>
-
-    <div class="hint-box" id="hintBox">
-      <h4 id="hintTitle">Подсказка 💡</h4>
-      <p id="hintText"></p>
-    </div>
-
-    <div class="options" id="optionsContainer">
-      <!-- Options go here -->
-    </div>
-
-    <div class="actions">
-      <button class="btn-hint" id="btnHint" onclick="showHint()">Подсказка</button>
-      <button class="btn-check" id="btnCheck" onclick="checkAnswer()">Проверить</button>
-      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Далее →</button>
-    </div>
+    <button class="btn btn-check" style="display:block; width:100%;" onclick="startLevel(currentLevelId)">Пройти ещё раз 🔄</button>
+    <button class="btn" style="background:#e2e8f0; color:var(--text); display:block; width:100%; margin-top:10px;" onclick="goHome()">К уровням</button>
   </div>
 </div>
 
-<div class="footer" id="footerText">
-  Учебный тренажёр • Работает без интернета
-</div>
+<div class="footer" id="footerText">Учебный тренажёр • Работает без интернета</div>
 
 <script>
-/* =========================================
-   1. TRANSLATIONS (UI & QUESTIONS)
-   ========================================= */
+/* ================= TRANSLATIONS (UI ONLY) ================= */
 const UI_TEXT = {
-  ar: {
-    hintTitle: "تلميح 💡", btnHint: "تلميح", btnCheck: "تحقق", btnNext: "التالي →",
-    level: "المستوى", question: "سؤال", footer: "تدريب تفاعلي • يعمل بدون إنترنت",
-    correct: "إجابة صحيحة! أحسنت 🎉", wrong: "إجابة خاطئة. حاول مرة أخرى!"
-  },
-  en: {
-    hintTitle: "Hint 💡", btnHint: "Hint", btnCheck: "Check", btnNext: "Next →",
-    level: "Level", question: "Question", footer: "Interactive Trainer • Works offline",
-    correct: "Correct! Well done 🎉", wrong: "Wrong answer. Try again!"
-  },
-  fr: {
-    hintTitle: "Indice 💡", btnHint: "Indice", btnCheck: "Vérifier", btnNext: "Suivant →",
-    level: "Niveau", question: "Question", footer: "Entraîneur interactif • Fonctionne hors ligne",
-    correct: "Correct ! Bien joué 🎉", wrong: "Mauvaise réponse. Réessayez !"
-  },
-  ru: {
-    hintTitle: "Подсказка 💡", btnHint: "Подсказка", btnCheck: "Проверить", btnNext: "Далее →",
-    level: "Уровень", question: "Задание", footer: "Учебный тренажёр • Работает без интернета",
-    correct: "Правильно! Молодец 🎉", wrong: "Неправильно. Попробуй еще раз!"
-  }
+  ar: { back: "رجوع", hintTitle: "تلميح 💡", btnHint: "تلميح", btnCheck: "تحقق", btnNext: "التالي →", level: "المستوى", question: "سؤال", locked: "مقفل 🔒", start: "ابدأ", review: "مراجعة 🔄", totalLabel: "إجمالي الأسئلة", hintsLabel: "التلميحات المستخدمة", retry: "إعادة المحاولة 🔄", home: "للمستويات" },
+  en: { back: "Back", hintTitle: "Hint 💡", btnHint: "Hint", btnCheck: "Check", btnNext: "Next →", level: "Level", question: "Question", locked: "Locked 🔒", start: "Start", review: "Review 🔄", totalLabel: "Total Questions", hintsLabel: "Hints Used", retry: "Try Again 🔄", home: "To Levels" },
+  ru: { back: "Назад", hintTitle: "Подсказка 💡", btnHint: "Подсказка", btnCheck: "Проверить", btnNext: "Далее →", level: "Уровень", question: "Задание", locked: "Закрыто 🔒", start: "Начать", review: "Повторить 🔄", totalLabel: "Заданий", hintsLabel: "Подсказок", retry: "Пройти ещё раз 🔄", home: "К уровням" }
 };
 
-// البيانات التعليمية (الأسئلة)
+/* ================= CURRICULUM (RUSSIAN ONLY) ================= */
 const CURRICULUM = [
   {
-    id: 1,
+    id: 1, icon: "🦉",
+    titles: { ar: "الضمائر والجنس", en: "Gender & Pronouns", ru: "Он, она, оно!" },
+    desc: { ar: "تحديد جنس الكلمات", en: "Noun genders", ru: "Род существительных" },
     questions: [
-      {
-        q: { ar: "اختر الكلمة الصحيحة: ___ телефон؟", en: "Choose the correct word: ___ телефон?", fr: "Choisissez le bon mot : ___ телефон?", ru: "Напиши вопрос: ___ телефон?" },
-        options: ["какой", "какая", "какое", "какие"],
-        answer: 0,
-        hint: { ar: "كلمة 'هاتف' (телефон) مذكر في اللغة الروسية.", en: "'Phone' (телефон) is masculine in Russian.", fr: "'Téléphone' (телефон) est masculin en russe.", ru: "Слово 'телефон' — мужского рода." }
-      },
-      {
-        q: { ar: "ماذا تعني كلمة 'Привет'؟", en: "What does 'Привет' mean?", fr: "Que signifie 'Привет' ?", ru: "Что означает 'Привет'?" },
-        options: ["وداعاً", "مرحباً", "شكراً", "من فضلك"],
-        answer: 1,
-        hint: { ar: "تحية غير رسمية تبدأ بحرف П.", en: "An informal greeting starting with П.", fr: "Une salutation informelle commençant par П.", ru: "Неформальное приветствие на П." }
-      },
-      {
-        q: { ar: "أكمل: Я ___ по-русски. (أنا أقرأ بالروسية)", en: "Complete: Я ___ по-русски. (I read in Russian)", fr: "Complétez : Я ___ по-русски. (Je lis en russe)", ru: "Вставь слово: Я ___ по-русски." },
-        options: ["читаю", "читаешь", "читает", "читаем"],
-        answer: 0,
-        hint: { ar: "الفاعل هو 'Я' (أنا)، فالفعل يأخذ النهاية -ю.", en: "The subject is 'Я' (I), so the verb ends in -ю.", fr: "Le sujet est 'Я' (Je), donc le verbe se termine par -ю.", ru: "Подлежащее 'Я', поэтому окончание -ю." }
-      }
+      { q: "Какой род у слова: ОКНО?", options: ["ОН (мужской)", "ОНА (женский)", "ОНО (средний)"], answer: 2, hint: { ar: "الكلمات التي تنتهي بـ О غالباً محايدة.", en: "Words ending in О are usually neuter.", ru: "Слова на -О обычно среднего рода." } },
+      { q: "Какой род у слова: СТОЛ?", options: ["ОН (мужской)", "ОНА (женский)", "ОНО (средний)"], answer: 0, hint: { ar: "الحرف الأخير هو حرف ساكن.", en: "Ends with a consonant.", ru: "Заканчивается на согласную." } },
+      { q: "Какой род у слова: КНИГА?", options: ["ОН (мужской)", "ОНА (женский)", "ОНО (средний)"], answer: 1, hint: { ar: "الكلمات التي تنتهي بـ А غالباً مؤنثة.", en: "Words ending in А are usually feminine.", ru: "Слова на -А обычно женского рода." } }
+    ]
+  },
+  {
+    id: 2, icon: "📦",
+    titles: { ar: "ملكية الأشياء", en: "Possession", ru: "Бюро находок" },
+    desc: { ar: "Чей? Чья? Чьё?", en: "Whose is it?", ru: "Чей? Чья? Чьё? Чьи?" },
+    questions: [
+      { q: "Задайте вопрос к слову: ПАЛЬТО", options: ["Чей?", "Чья?", "Чьё?", "Чьи?"], answer: 2, hint: { ar: "ПАЛЬТО كلمة محايدة (средний род).", en: "ПАЛЬТО is neuter.", ru: "Пальто — средний род." } },
+      { q: "Задайте вопрос к слову: ТЕЛЕФОН", options: ["Чей?", "Чья?", "Чьё?", "Чьи?"], answer: 0, hint: { ar: "ТЕЛЕФОН كلمة مذكرة (мужской род).", en: "ТЕЛЕФОН is masculine.", ru: "Телефон — мужской род." } }
     ]
   }
 ];
 
-/* =========================================
-   2. STATE & LOGIC
-   ========================================= */
-let currentLang = 'ru';
+/* ================= STATE ================= */
+let currentLang = 'ar';
+let currentLevelId = null;
 let currentQIndex = 0;
 let selectedOption = null;
 let isAnswered = false;
+let hintUsed = false;
+let totalHints = 0;
+let progress = JSON.parse(localStorage.getItem('hadi_progress_v3')) || {};
 
 // DOM Elements
+const levelsScreen = document.getElementById('levelsScreen');
+const quizScreen = document.getElementById('quizScreen');
+const resultsScreen = document.getElementById('resultsScreen');
 const qText = document.getElementById('questionText');
 const optionsContainer = document.getElementById('optionsContainer');
 const btnHint = document.getElementById('btnHint');
 const btnCheck = document.getElementById('btnCheck');
 const btnNext = document.getElementById('btnNext');
 const hintBox = document.getElementById('hintBox');
-const progressFill = document.getElementById('progressFill');
-const levelTitle = document.getElementById('levelTitle');
-const questionCounter = document.getElementById('questionCounter');
-const footerText = document.getElementById('footerText');
 
-// Initialize
 function init() {
   setLang(currentLang);
+  renderLevels();
+}
+
+function renderLevels() {
+  levelsScreen.style.display = 'grid';
+  quizScreen.style.display = 'none';
+  resultsScreen.style.display = 'none';
+  levelsScreen.innerHTML = '';
+  
+  const ui = UI_TEXT[currentLang];
+
+  CURRICULUM.forEach((lvl, index) => {
+    const isUnlocked = index === 0 || progress[CURRICULUM[index - 1].id];
+    const isDone = progress[lvl.id];
+    const card = document.createElement('div');
+    card.className = `level-card ${isDone ? 'completed' : ''} ${!isUnlocked ? 'locked' : ''}`;
+    let statusText = isUnlocked ? (isDone ? ui.review : ui.start) : ui.locked;
+    
+    card.innerHTML = `
+      <div class="level-icon">${lvl.icon}</div>
+      <div class="level-title">${ui.level} ${lvl.id}: ${lvl.titles[currentLang]}</div>
+      <div class="level-desc">${lvl.desc[currentLang]}</div>
+      <div style="margin-top:15px; font-weight:bold; color:${isDone ? 'var(--green)' : (isUnlocked ? 'var(--primary)' : 'var(--muted)')}">${statusText}</div>
+    `;
+    if (isUnlocked) card.onclick = () => startLevel(lvl.id);
+    levelsScreen.appendChild(card);
+  });
+}
+
+function startLevel(levelId) {
+  currentLevelId = levelId;
+  currentQIndex = 0;
+  totalHints = 0;
+  levelsScreen.style.display = 'none';
+  resultsScreen.style.display = 'none';
+  quizScreen.style.display = 'flex';
   renderQuestion();
 }
 
-/* =========================================
-   3. RENDER FUNCTIONS
-   ========================================= */
 function renderQuestion() {
-  const qData = CURRICULUM[0].questions[currentQIndex];
+  const level = CURRICULUM.find(l => l.id === currentLevelId);
+  const qData = level.questions[currentQIndex];
   const ui = UI_TEXT[currentLang];
 
-  // Update Header
-  levelTitle.textContent = `${ui.level} 1`;
-  questionCounter.textContent = `${currentQIndex + 1} / ${CURRICULUM[0].questions.length}`;
-  progressFill.style.width = `${((currentQIndex) / CURRICULUM[0].questions.length) * 100}%`;
+  document.getElementById('levelTitle').textContent = `${ui.level} ${currentLevelId}`;
+  document.getElementById('questionCounter').textContent = `${currentQIndex + 1} / ${level.questions.length}`;
+  document.getElementById('progressFill').style.width = `${((currentQIndex) / level.questions.length) * 100}%`;
 
-  // Question Text (with underline for blank)
-  qText.innerHTML = qData.q[currentLang].replace('___', '<span class="blank">_____</span>');
+  // السؤال يظهر بالروسية دائماً
+  qText.textContent = qData.q;
 
-  // Options
   optionsContainer.innerHTML = '';
   qData.options.forEach((opt, index) => {
     const div = document.createElement('div');
@@ -225,121 +262,115 @@ function renderQuestion() {
     optionsContainer.appendChild(div);
   });
 
-  // Reset Buttons & Hint
   hintBox.classList.remove('show');
   btnHint.style.display = 'block';
   btnCheck.style.display = 'none';
   btnNext.style.display = 'none';
+  
   btnHint.textContent = ui.btnHint;
   btnCheck.textContent = ui.btnCheck;
   btnNext.textContent = ui.btnNext;
   document.getElementById('hintTitle').textContent = ui.hintTitle;
+  document.getElementById('backBtn').textContent = ui.back;
 
   selectedOption = null;
   isAnswered = false;
+  hintUsed = false;
 }
 
 function selectOption(element, index) {
   if (isAnswered) return;
-  
-  // Remove active class from all
   document.querySelectorAll('.option').forEach(el => el.style.borderColor = 'var(--border)');
-  
-  // Add active class to selected
   element.style.borderColor = 'var(--primary)';
   selectedOption = index;
-  
-  // Show Check Button
   btnHint.style.display = 'none';
   btnCheck.style.display = 'block';
 }
 
 function showHint() {
-  const qData = CURRICULUM[0].questions[currentQIndex];
-  document.getElementById('hintText').textContent = qData.hint[currentLang];
+  if(!hintUsed) {
+    totalHints++;
+    hintUsed = true;
+  }
+  const level = CURRICULUM.find(l => l.id === currentLevelId);
+  document.getElementById('hintText').textContent = level.questions[currentQIndex].hint[currentLang];
   hintBox.classList.add('show');
 }
 
 function checkAnswer() {
   if (selectedOption === null) return;
   isAnswered = true;
-
-  const qData = CURRICULUM[0].questions[currentQIndex];
+  const level = CURRICULUM.find(l => l.id === currentLevelId);
+  const qData = level.questions[currentQIndex];
   const options = document.querySelectorAll('.option');
-  const ui = UI_TEXT[currentLang];
 
-  // Disable all options
   options.forEach((opt, idx) => {
     opt.disabled = true;
     opt.style.cursor = 'not-allowed';
-    
-    if (idx === qData.answer) {
-      opt.classList.add('correct');
-    } else if (idx === selectedOption) {
-      opt.classList.add('wrong');
-    }
+    if (idx === qData.answer) opt.classList.add('correct');
+    else if (idx === selectedOption) opt.classList.add('wrong');
   });
 
-  // Update Buttons
   btnCheck.style.display = 'none';
   btnHint.style.display = 'none';
   btnNext.style.display = 'block';
-
-  if (selectedOption === qData.answer) {
-    btnNext.style.background = 'var(--green)';
-  } else {
-    btnNext.style.background = 'var(--red)';
-  }
+  btnNext.style.background = selectedOption === qData.answer ? 'var(--green)' : 'var(--red)';
 }
 
 function nextQuestion() {
+  const level = CURRICULUM.find(l => l.id === currentLevelId);
   currentQIndex++;
-  if (currentQIndex < CURRICULUM[0].questions.length) {
+  
+  if (currentQIndex < level.questions.length) {
     renderQuestion();
   } else {
-    // Completed
-    progressFill.style.width = '100%';
-    document.getElementById('quizArea').innerHTML = `
-      <div style="text-align:center; padding:40px 0;">
-        <h2 style="color:var(--green); margin-bottom:20px;">🎉 أكملت المستوى!</h2>
-        <button onclick="location.reload()" style="padding:15px 30px; border-radius:15px; background:var(--primary); color:white; border:none; font-size:1.1rem; cursor:pointer;">العب مرة أخرى</button>
-      </div>
-    `;
+    showResults();
   }
 }
 
-/* =========================================
-   4. LANGUAGE SWITCHER
-   ========================================= */
+function showResults() {
+  progress[currentLevelId] = true;
+  localStorage.setItem('hadi_progress_v3', JSON.stringify(progress));
+  
+  quizScreen.style.display = 'none';
+  resultsScreen.style.display = 'block';
+  
+  const ui = UI_TEXT[currentLang];
+  document.getElementById('statTotal').textContent = CURRICULUM.find(l => l.id === currentLevelId).questions.length;
+  document.getElementById('statHints').textContent = totalHints;
+  document.getElementById('statTotalLabel').textContent = ui.totalLabel;
+  document.getElementById('statHintsLabel').textContent = ui.hintsLabel;
+  
+  const btn = resultsScreen.querySelector('.btn-check');
+  btn.textContent = ui.retry;
+  const homeBtn = resultsScreen.querySelector('.btn:not(.btn-check)');
+  homeBtn.textContent = ui.home;
+}
+
+function goHome() {
+  currentLevelId = null;
+  renderLevels();
+}
+
 function setLang(lang) {
   currentLang = lang;
-  
-  // Update active button
-  ['ar', 'en', 'fr', 'ru'].forEach(l => {
-    const btn = document.getElementById(`btn-${l}`);
-    if(btn) btn.classList.toggle('active', l === lang);
+  ['ar', 'en', 'ru'].forEach(l => {
+    document.getElementById(`btn-${l}`).classList.toggle('active', l === lang);
   });
-
-  // Update direction (RTL for Arabic)
   document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-
-  // Update UI Text
+  
   const ui = UI_TEXT[lang];
-  document.getElementById('hintTitle').textContent = ui.hintTitle;
-  btnHint.textContent = ui.btnHint;
-  btnCheck.textContent = ui.btnCheck;
-  btnNext.textContent = ui.btnNext;
-  footerText.textContent = ui.footer;
+  document.getElementById('footerText').textContent = ui.footer || "Тренажёр";
 
-  // Re-render if answered
-  if(isAnswered){
-    // Keep states
-  } else {
+  if (currentLevelId && quizScreen.style.display === 'flex') {
     renderQuestion();
+  } else if (resultsScreen.style.display === 'block') {
+    showResults(); // Update button text
+  } else {
+    renderLevels();
   }
 }
 
-// Start
 init();
 </script>
 </body>
