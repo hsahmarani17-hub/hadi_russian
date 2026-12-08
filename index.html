@@ -3,87 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hadi Academy | Russian Trainer</title>
+<title>Hadi Academy | Russian</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Nunito:wght@400;700;900&display=swap');
-
   :root{
     --bg: #f4f7fb; --card: #ffffff; --primary: #6366f1; --primary-dark: #4f46e5;
     --green: #10b981; --red: #ef4444; --text: #1e293b; --muted: #64748b;
-    --border: #e2e8f0; --gold: #f59e0b; --purple: #8b5cf6;
+    --border: #e2e8f0; --gold: #f59e0b;
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color: transparent;}
-  body{
-    background:var(--bg); color:var(--text); min-height:100vh;
-    font-family: 'Cairo', 'Nunito', sans-serif; display:flex; flex-direction:column; align-items:center;
-  }
-  
-  .header{width:100%; background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 20px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);}
-  .logo{font-size:1.5rem; font-weight:900; color:var(--primary); cursor:pointer; display:flex; align-items:center; gap:8px;}
+  body{background:var(--bg); color:var(--text); min-height:100vh; font-family: 'Cairo', 'Nunito', sans-serif; display:flex; flex-direction:column; align-items:center;}
+  .header{width:100%; background:rgba(255,255,255,0.95); padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 4px 20px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border);}
+  .logo{font-size:1.5rem; font-weight:900; color:var(--primary); cursor:pointer;}
   .lang-switch{display:flex; gap:5px; background:#f1f5f9; padding:4px; border-radius:12px;}
   .lang-switch button{padding:6px 12px; border:none; border-radius:8px; cursor:pointer; font-weight:bold; background:transparent; color:var(--muted); transition:0.3s; font-family:inherit;}
-  .lang-switch button.active{background:var(--primary); color:#fff; box-shadow:0 2px 5px rgba(99,102,241,0.3);}
-
+  .lang-switch button.active{background:var(--primary); color:#fff;}
   .container{width:100%; max-width:800px; padding:20px; flex:1;}
-  
-  .section-title{font-size:1.5rem; font-weight:900; margin-bottom:20px; color:var(--text); display:flex; align-items:center; gap:10px;}
+  .section-title{font-size:1.5rem; font-weight:900; margin-bottom:20px; display:flex; align-items:center; gap:10px;}
   .path-container{display:flex; flex-direction:column; gap:15px; margin-bottom:40px;}
-  .level-node{background:var(--card); border-radius:20px; padding:20px; display:flex; align-items:center; gap:20px; border:2px solid var(--border); cursor:pointer; transition:0.3s; position:relative; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,0.02);}
-  .level-node:hover:not(.locked){transform:translateY(-3px); border-color:var(--primary); box-shadow:0 10px 25px rgba(99,102,241,0.15);}
+  .level-node{background:var(--card); border-radius:20px; padding:20px; display:flex; align-items:center; gap:20px; border:2px solid var(--border); cursor:pointer; transition:0.3s; box-shadow:0 2px 10px rgba(0,0,0,0.02);}
+  .level-node:hover:not(.locked){transform:translateY(-3px); border-color:var(--primary);}
   .level-node.locked{opacity:0.6; cursor:not-allowed; background:#f8fafc;}
   .level-node.completed{border-color:var(--green); background:#f0fdf4;}
   .level-icon{width:60px; height:60px; border-radius:50%; background:#e0e7ff; color:var(--primary); display:flex; justify-content:center; align-items:center; font-size:1.5rem; font-weight:900; flex-shrink:0;}
   .level-node.completed .level-icon{background:#dcfce7; color:var(--green);}
-  .level-node.locked .level-icon{background:#e2e8f0; color:var(--muted);}
   .level-info h3{font-size:1.2rem; margin-bottom:5px;}
   .level-info p{font-size:0.9rem; color:var(--muted);}
-
   .quiz-screen{display:none; flex-direction:column;}
   .quiz-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;}
   .progress-bar{flex:1; height:16px; background:#e2e8f0; border-radius:10px; margin:0 15px; overflow:hidden;}
-  .progress-fill{height:100%; background:linear-gradient(90deg, var(--primary), var(--purple)); width:0%; transition:0.4s; border-radius:10px;}
-  .question-card{background:var(--card); border-radius:24px; padding:40px 30px; box-shadow:0 10px 30px rgba(0,0,0,0.05); text-align:center; position:relative; border:1px solid var(--border);}
-  
-  .question-text { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-bottom: 30px; line-height: 1.6; }
-  .target-sentence { font-size: 2rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 30px; display: flex; justify-content: center; align-items: center; gap: 10px;}
-  .speak-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
-  .speak-btn:hover { transform: scale(1.2); }
-
+  .progress-fill{height:100%; background:var(--primary); width:0%; transition:0.4s; border-radius:10px;}
+  .question-card{background:var(--card); border-radius:24px; padding:40px 30px; box-shadow:0 10px 30px rgba(0,0,0,0.05); text-align:center;}
+  .question-text{font-size:1.4rem; font-weight:700; color:var(--muted); margin-bottom:20px;}
+  .target-sentence{font-size:2rem; font-weight:900; color:var(--primary-dark); margin-bottom:30px; display:flex; justify-content:center; align-items:center; gap:10px;}
+  .speak-btn{background:none; border:none; font-size:1.5rem; cursor:pointer;}
   .options{display:flex; flex-direction:column; gap:15px;}
-  .option{padding:20px; border:2px solid var(--border); border-radius:16px; background:var(--card); font-size:1.4rem; cursor:pointer; transition:0.2s; font-weight:900; color:var(--text); font-family:inherit;}
-  .option:hover:not(:disabled){border-color:var(--primary); background:#f5f3ff; transform:scale(1.02);}
+  .option{padding:20px; border:2px solid var(--border); border-radius:16px; background:var(--card); font-size:1.4rem; cursor:pointer; font-weight:900; font-family:inherit; transition:0.2s;}
+  .option:hover:not(:disabled){border-color:var(--primary); background:#f5f3ff;}
   .option.correct{border-color:var(--green); background:#dcfce7; color:#166534;}
   .option.wrong{border-color:var(--red); background:#fee2e2; color:#991b1b;}
-  .option:disabled{cursor:not-allowed; opacity:0.8;}
-
-  .btn{padding:16px 24px; border:none; border-radius:16px; font-weight:900; font-size:1.1rem; cursor:pointer; transition:0.2s; font-family:inherit; display:flex; justify-content:center; align-items:center; gap:10px;}
-  .btn-primary{background:var(--primary); color:#fff; box-shadow:0 4px 15px rgba(99,102,241,0.3);}
-  .btn-primary:hover{background:var(--primary-dark);}
+  .option:disabled{cursor:not-allowed;}
+  .btn{padding:16px; border:none; border-radius:16px; font-weight:900; font-size:1.1rem; cursor:pointer; font-family:inherit; display:flex; justify-content:center; align-items:center;}
+  .btn-primary{background:var(--primary); color:#fff;}
   .btn-secondary{background:#f1f5f9; color:var(--text);}
   .btn-hint{background:#fef3c7; color:#92400e; border:2px solid #fcd34d; flex:1;}
-  .btn-check{background:var(--primary); color:#fff; flex:1; display:none; box-shadow:0 4px 15px rgba(99,102,241,0.3);}
+  .btn-check{background:var(--primary); color:#fff; flex:1; display:none;}
   .btn-next{background:var(--green); color:#fff; flex:1; display:none;}
   .actions-row{display:flex; gap:10px; margin-top:25px;}
-
   .hint-box{background:#fffbeb; border:2px solid var(--gold); padding:20px; border-radius:16px; margin-top:25px; display:none; text-align:right;}
-  .hint-box.show{display:block; animation:slideDown 0.3s;}
-  .hint-box h4{color:#b45309; margin-bottom:8px; display:flex; align-items:center; gap:5px;}
-
-  .results-screen{display:none; text-align:center; padding:40px 20px; background:var(--card); border-radius:24px; box-shadow:0 10px 30px rgba(0,0,0,0.05);}
+  .hint-box.show{display:block;}
+  .results-screen{display:none; text-align:center; padding:40px 20px; background:var(--card); border-radius:24px;}
   .results-icon{font-size:5rem; margin-bottom:15px;}
   .results-title{font-size:2rem; font-weight:900; margin-bottom:10px;}
   .stats-grid{display:grid; grid-template-columns:1fr 1fr; gap:15px; margin:30px 0;}
-  .stat-box{background:var(--bg); padding:20px; border-radius:16px; border:1px solid var(--border);}
-  .stat-num{font-size:2rem; font-weight:900; color:var(--primary); margin-bottom:5px;}
+  .stat-box{background:var(--bg); padding:20px; border-radius:16px;}
+  .stat-num{font-size:2rem; font-weight:900; color:var(--primary);}
   .stat-label{font-size:0.9rem; color:var(--muted);}
   .mistake-box{background:#fef2f2; border:2px solid var(--red); padding:20px; border-radius:16px; margin-bottom:20px; text-align:right;}
-  .mistake-box h4{color:var(--red); margin-bottom:10px; font-size:1.1rem;}
-
-  @keyframes slideDown{from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);}}
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="logo" onclick="goHome()">🎓 Hadi Academy</div>
   <div class="lang-switch">
@@ -92,9 +71,7 @@
     <button id="btn-ru" onclick="setLang('ru')">РУ</button>
   </div>
 </div>
-
 <div class="container">
-  
   <div id="homeScreen">
     <div id="pathA0">
       <h2 class="section-title"><span style="background:var(--primary); color:white; padding:5px 12px; border-radius:10px; font-size:1rem;">A0</span> <span id="titleA0">المستوى المبتدئ (A0)</span></h2>
@@ -105,25 +82,20 @@
       <div class="path-container" id="levelsA1"></div>
     </div>
   </div>
-
   <div id="quizScreen" class="quiz-screen">
     <div class="quiz-header">
       <button onclick="goHome()" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);">✕</button>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <div style="font-weight:bold; color:var(--muted);" id="questionCounter">1/5</div>
+      <div style="font-weight:bold; color:var(--muted);" id="questionCounter">1/3</div>
     </div>
-    
     <div class="question-card">
       <div class="question-text" id="questionText"></div>
       <div class="target-sentence" id="targetSentence"></div>
-      
       <div class="options" id="optionsContainer"></div>
-
       <div class="hint-box" id="hintBox">
         <h4>💡 <span id="hintTitle">Подсказка</span></h4>
         <p id="hintText"></p>
       </div>
-
       <div class="actions-row">
         <button class="btn btn-hint" id="btnHint" onclick="showHint()">Подсказка 💡</button>
         <button class="btn btn-check" id="btnCheck" onclick="checkAnswer()">Проверить</button>
@@ -131,157 +103,138 @@
       </div>
     </div>
   </div>
-
   <div id="resultsScreen" class="results-screen">
     <div class="results-icon" id="resIcon">🏆</div>
     <h2 class="results-title" id="resTitle">Поздравляем!</h2>
-    
     <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num" id="statTotal">0</div>
-        <div class="stat-label" id="statTotalLabel">Заданий</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num" id="statHints">0</div>
-        <div class="stat-label" id="statHintsLabel">Подсказок</div>
-      </div>
+      <div class="stat-box"><div class="stat-num" id="statTotal">0</div><div class="stat-label" id="statTotalLabel">Заданий</div></div>
+      <div class="stat-box"><div class="stat-num" id="statHints">0</div><div class="stat-label" id="statHintsLabel">Подсказок</div></div>
     </div>
-
-    <div class="mistake-box" id="mistakeBox" style="display:none;">
-      <h4>⚠️ Работа над ошибками</h4>
-      <p id="mistakeText">У тебя есть ошибки. Давай повторим их!</p>
-    </div>
-    
+    <div class="mistake-box" id="mistakeBox" style="display:none;"><h4>⚠️ Работа над ошибками</h4><p id="mistakeText">У тебя есть ошибки.</p></div>
     <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" id="btnRetryMistakes" onclick="startMistakesReview()">Повторить ошибки 🔄</button>
     <button class="btn btn-secondary" style="width:100%;" id="btnNextLevel" onclick="goToNextLevel()">Следующий уровень ⏭️</button>
     <button class="btn btn-secondary" style="width:100%; margin-top:10px;" onclick="goHome()">На главную</button>
   </div>
-
 </div>
-
 <script>
-/* ================= TRANSLATIONS ================= */
 const UI_TEXT = {
-  ar: { hintTitle: "تلميح", btnHint: "تلميح 💡", btnCheck: "تحقق", btnNext: "التالي →", retryMistakes: "مراجعة الأخطاء 🔄", nextLevel: "المستوى التالي ⏭️", home: "الرئيسية", locked: "مقفل 🔒", start: "ابدأ", review: "مراجعة", totalLabel: "إجمالي الأسئلة", hintsLabel: "التلميحات", perfect: "ممتاز! لقد أتقنت المستوى", mistakes: "لقد وقعت في بعض الأخطاء، دعنا نراجعها.", titleA0: "المستوى المبتدئ (A0)", titleA1: "المستوى الأساسي (A1)" },
-  en: { hintTitle: "Hint", btnHint: "Hint 💡", btnCheck: "Check", btnNext: "Next →", retryMistakes: "Review Mistakes 🔄", nextLevel: "Next Level ⏭️", home: "Home", locked: "Locked 🔒", start: "Start", review: "Review", totalLabel: "Total", hintsLabel: "Hints", perfect: "Perfect! You mastered this level", mistakes: "You made some mistakes. Let's review them.", titleA0: "Beginner (A0)", titleA1: "Basic (A1)" },
-  ru: { hintTitle: "Подсказка", btnHint: "Подсказка 💡", btnCheck: "Проверить", btnNext: "Далее →", retryMistakes: "Работа над ошибками 🔄", nextLevel: "Следующий уровень ⏭️", home: "На главную", locked: "Закрыто 🔒", start: "Начать", review: "Повторить", totalLabel: "Заданий", hintsLabel: "Подсказок", perfect: "Отлично! Уровень пройден!", mistakes: "Есть ошибки. Давай их повторим.", titleA0: "Начальный (A0)", titleA1: "Базовый (A1)" }
+  ar: { hintTitle: "تلميح", btnHint: "تلميح 💡", btnCheck: "تحقق", btnNext: "التالي →", retryMistakes: "مراجعة الأخطاء 🔄", nextLevel: "المستوى التالي ⏭️", locked: "مقفل 🔒", start: "ابدأ", review: "مراجعة", totalLabel: "إجمالي الأسئلة", hintsLabel: "التلميحات", perfect: "ممتاز! لقد أتقنت المستوى", mistakes: "لقد وقعت في بعض الأخطاء.", titleA0: "المستوى المبتدئ (A0)", titleA1: "المستوى الأساسي (A1)" },
+  en: { hintTitle: "Hint", btnHint: "Hint 💡", btnCheck: "Check", btnNext: "Next →", retryMistakes: "Review Mistakes 🔄", nextLevel: "Next Level ⏭️", locked: "Locked 🔒", start: "Start", review: "Review", totalLabel: "Total", hintsLabel: "Hints", perfect: "Perfect!", mistakes: "Some mistakes.", titleA0: "Beginner (A0)", titleA1: "Basic (A1)" },
+  ru: { hintTitle: "Подсказка", btnHint: "Подсказка 💡", btnCheck: "Проверить", btnNext: "Далее →", retryMistakes: "Работа над ошибками 🔄", nextLevel: "Следующий уровень ⏭️", locked: "Закрыто 🔒", start: "Начать", review: "Повторить", totalLabel: "Заданий", hintsLabel: "Подсказок", perfect: "Отлично!", mistakes: "Есть ошибки.", titleA0: "Начальный (A0)", titleA1: "Базовый (A1)" }
 };
 
-/* ================= CURRICULUM ================= */
-/* كل مستوى هنا له كلماته وأسئلته الخاصة تماماً، لا يوجد أي تكرار */
 const CURRICULUM = {
   A0: [
     { id: "A0-1", path: "A0", index: 1, icon: "👋", title: "التحيات (Приветствия)", 
       questions: [
-        { q: "كيف تقول 'مرحباً' بالروسية؟", text: "___! Как дела?", options: ["Привет", "Пока", "Спасибо"], answer: 0, hint: "تحية غير رسمية بين الأصدقاء." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Доброе утро", options: ["مساء الخير", "صباح الخير", "تصبح على خير"], answer: 1, hint: "تبدأ بها يومك في الصباح." },
-        { q: "كيف تقول 'وداعاً' بالروسية؟", text: "___!", options: ["Привет", "Пока", "Да"], answer: 1, hint: "عكس كلمة مرحباً." }
+        { q: "كيف تقول 'مرحباً'؟", text: "___! Как дела?", options: ["Привет", "Пока", "Спасибо"], answer: 0, hint: "تحية غير رسمية." },
+        { q: "ماذا تعني؟", text: "Доброе утро", options: ["مساء الخير", "صباح الخير", "تصبح على خير"], answer: 1, hint: "تبدأ بها يومك." },
+        { q: "كيف تقول 'وداعاً'؟", text: "___!", options: ["Привет", "Пока", "Да"], answer: 1, hint: "عكس مرحباً." }
       ]
     },
-    { id: "A0-2", path: "A0", index: 2, icon: "🕵️", title: "التعريف بالنفس (Знакомство)", 
+    { id: "A0-2", path: "A0", index: 2, icon: "🕵️", title: "التعريف (Знакомство)", 
       questions: [
-        { q: "أكمل: اسمي هادي", text: "Меня ___ Хади.", options: ["зовут", "живу", "люблю"], answer: 0, hint: "الفعل يعني 'يُدعى'." },
-        { q: "ماذا يعني هذا السؤال؟", text: "Как тебя зовут?", options: ["من أين أنت؟", "ما اسمك؟", "كم عمرك؟"], answer: 1, hint: "السؤال عن الاسم." },
-        { q: "أكمل: أنا من سوريا", text: "Я ___ Сирии.", options: ["из", "в", "на"], answer: 0, hint: "حرف الجر المستخدم للأصل." }
+        { q: "أكمل: اسمي هادي", text: "Меня ___ Хади.", options: ["зовут", "живу", "люблю"], answer: 0, hint: "فعل يُدعى." },
+        { q: "ماذا يعني؟", text: "Как тебя зовут?", options: ["من أين أنت؟", "ما اسمك؟", "كم عمرك؟"], answer: 1, hint: "سؤال عن الاسم." },
+        { q: "أكمل: أنا من سوريا", text: "Я ___ Сирии.", options: ["из", "в", "на"], answer: 0, hint: "حرف الجر للأصل." }
       ]
     },
     { id: "A0-3", path: "A0", index: 3, icon: "🔢", title: "الأرقام (Числа)", 
       questions: [
-        { q: "اختر الرقم 1", text: "___", options: ["Один", "Два", "Три"], answer: 0, hint: "الرقم الأول في العد." },
-        { q: "ماذا يعني هذا الرقم؟", text: "Пять", options: ["4", "5", "6"], answer: 1, hint: "عدد أصابع اليد الواحدة." },
-        { q: "اختر الرقم 10", text: "___", options: ["Восемь", "Девять", "Десять"], answer: 2, hint: "آخر رقم قبل الأرقام المركبة." }
+        { q: "اختر الرقم 1", text: "___", options: ["Один", "Два", "Три"], answer: 0, hint: "الرقم الأول." },
+        { q: "ماذا يعني؟", text: "Пять", options: ["4", "5", "6"], answer: 1, hint: "أصابع اليد." },
+        { q: "اختر الرقم 10", text: "___", options: ["Восемь", "Девять", "Десять"], answer: 2, hint: "آخر رقم." }
       ]
     },
     { id: "A0-4", path: "A0", index: 4, icon: "🎨", title: "الألوان (Цвета)", 
       questions: [
-        { q: "ماذا يعني هذا اللون؟", text: "Красный", options: ["أزرق", "أحمر", "أخضر"], answer: 1, hint: "لون الدم." },
+        { q: "ماذا يعني؟", text: "Красный", options: ["أزرق", "أحمر", "أخضر"], answer: 1, hint: "لون الدم." },
         { q: "كيف تقول 'أبيض'؟", text: "___", options: ["Белый", "Черный", "Синий"], answer: 0, hint: "لون الثلج." },
-        { q: "ماذا يعني هذا اللون؟", text: "Зеленый", options: ["أصفر", "أخضر", "أسود"], answer: 1, hint: "لون العشب." }
+        { q: "ماذا يعني؟", text: "Зеленый", options: ["أصفر", "أخضر", "أسود"], answer: 1, hint: "لون العشب." }
       ]
     },
     { id: "A0-5", path: "A0", index: 5, icon: "👨‍👩‍👧", title: "العائلة (Семья)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Мама", options: ["أب", "أم", "أخت"], answer: 1, hint: "الأنثى التي أنجبتك." },
+        { q: "ماذا تعني؟", text: "Мама", options: ["أب", "أم", "أخت"], answer: 1, hint: "الأنثى." },
         { q: "كيف تقول 'أخ'؟", text: "___", options: ["Брат", "Сестра", "Папа"], answer: 0, hint: "ذكر في العائلة." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Семья", options: ["عائلة", "بيت", "صديق"], answer: 0, hint: "تجمع الأقارب." }
+        { q: "ماذا تعني؟", text: "Семья", options: ["عائلة", "بيت", "صديق"], answer: 0, hint: "تجمع الأقارب." }
       ]
     },
     { id: "A0-6", path: "A0", index: 6, icon: "🍎", title: "الطعام (Еда)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Хлеб", options: ["ماء", "خبز", "لحم"], answer: 1, hint: "يُصنع من الدقيق." },
+        { q: "ماذا تعني؟", text: "Хлеб", options: ["ماء", "خبز", "لحم"], answer: 1, hint: "من الدقيق." },
         { q: "كيف تقول 'تفاحة'؟", text: "___", options: ["Яблоко", "Молоко", "Сыр"], answer: 0, hint: "فاكهة." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Мясо", options: ["سمك", "لحم", "دجاج"], answer: 1, hint: "بروتين حيواني." }
+        { q: "ماذا تعني؟", text: "Мясо", options: ["سمك", "لحم", "دجاج"], answer: 1, hint: "بروتين." }
       ]
     },
     { id: "A0-7", path: "A0", index: 7, icon: "🥤", title: "المشروبات (Напитки)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Вода", options: ["شاي", "قهوة", "ماء"], answer: 2, hint: "سائل شفاف أساسي." },
+        { q: "ماذا تعني؟", text: "Вода", options: ["شاي", "قهوة", "ماء"], answer: 2, hint: "سائل شفاف." },
         { q: "كيف تقول 'شاي'؟", text: "___", options: ["Чай", "Кофе", "Сок"], answer: 0, hint: "مشروب ساخن." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Молоко", options: ["حليب", "عصير", "نبيذ"], answer: 0, hint: "لونه أبيض." }
+        { q: "ماذا تعني؟", text: "Молоко", options: ["حليب", "عصير", "نبيذ"], answer: 0, hint: "لونه أبيض." }
       ]
     },
     { id: "A0-8", path: "A0", index: 8, icon: "🐶", title: "الحيوانات (Животные)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Собака", options: ["قطة", "كلب", "حصان"], answer: 1, hint: "صديق الإنسان الوفي." },
-        { q: "كيف تقول 'قطة'؟", text: "___", options: ["Кошка", "Птица", "Рыба"], answer: 0, hint: "تقول مياو." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Птица", options: ["سمكة", "طائر", "بقرة"], answer: 1, hint: "تطير في السماء." }
+        { q: "ماذا تعني؟", text: "Собака", options: ["قطة", "كلب", "حصان"], answer: 1, hint: "صديق الإنسان." },
+        { q: "كيف تقول 'قطة'؟", text: "___", options: ["Кошка", "Птица", "Рыба"], answer: 0, hint: "مياو." },
+        { q: "ماذا تعني؟", text: "Птица", options: ["سمكة", "طائر", "بقرة"], answer: 1, hint: "تطير." }
       ]
     },
     { id: "A0-9", path: "A0", index: 9, icon: "🏠", title: "المنزل (Дом)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Дом", options: ["سيارة", "منزل", "شارع"], answer: 1, hint: "المكان الذي تسكن فيه." },
-        { q: "كيف تقول 'باب'؟", text: "___", options: ["Окно", "Дверь", "Стол"], answer: 1, hint: "مدخل المنزل." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Окно", options: ["نافذة", "كرسي", "سرير"], answer: 0, hint: "نرى منها الخارج." }
+        { q: "ماذا تعني؟", text: "Дом", options: ["سيارة", "منزل", "شارع"], answer: 1, hint: "تسكن فيه." },
+        { q: "كيف تقول 'باب'؟", text: "___", options: ["Окно", "Дверь", "Стол"], answer: 1, hint: "مدخل." },
+        { q: "ماذا تعني؟", text: "Окно", options: ["نافذة", "كرسي", "سرير"], answer: 0, hint: "نرى منه." }
       ]
     },
     { id: "A0-10", path: "A0", index: 10, icon: "👕", title: "الملابس (Одежда)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Рубашка", options: ["بنطال", "قميص", "حذاء"], answer: 1, hint: "ملابس علوية." },
-        { q: "كيف تقول 'حذاء'؟", text: "___", options: ["Обувь", "Шапка", "Куртка"], answer: 0, hint: "تلبسه في قدمك." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Пальто", options: ["معطف", "قبعة", "جوارب"], answer: 0, hint: "ملابس شتوية ثقيلة." }
+        { q: "ماذا تعني؟", text: "Рубашка", options: ["بنطال", "قميص", "حذاء"], answer: 1, hint: "ملابس علوية." },
+        { q: "كيف تقول 'حذاء'؟", text: "___", options: ["Обувь", "Шапка", "Куртка"], answer: 0, hint: "في قدمك." },
+        { q: "ماذا تعني؟", text: "Пальто", options: ["معطف", "قبعة", "جوارب"], answer: 0, hint: "ملابس شتوية." }
       ]
     }
   ],
   A1: [
     { id: "A1-1", path: "A1", index: 1, icon: "🏃", title: "الأفعال (Глаголы)", 
       questions: [
-        { q: "أكمل: أنا أقرأ", text: "Я ___ книгу.", options: ["читаю", "читаешь", "читает"], answer: 0, hint: "نهاية الفعل مع الضمير Я." },
-        { q: "أكمل: هو يكتب", text: "Он ___ письмо.", options: ["пишу", "пишет", "пишут"], answer: 1, hint: "نهاية الفعل مع الضمير Он." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "говорить", options: ["يتحدث", "يسمع", "يرى"], answer: 0, hint: "التواصل بالكلام." }
+        { q: "أكمل: أنا أقرأ", text: "Я ___ книгу.", options: ["читаю", "читаешь", "читает"], answer: 0, hint: "الضمير Я." },
+        { q: "أكمل: هو يكتب", text: "Он ___ письмо.", options: ["пишу", "пишет", "пишут"], answer: 1, hint: "الضمير Он." },
+        { q: "ماذا تعني؟", text: "говорить", options: ["يتحدث", "يسمع", "يرى"], answer: 0, hint: "التواصل." }
       ]
     },
     { id: "A1-2", path: "A1", index: 2, icon: "⏰", title: "الوقت (Время)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Сейчас", options: ["غداً", "الآن", "أمس"], answer: 1, hint: "هذه اللحظة الحالية." },
-        { q: "كيف تقول 'ساعة'؟", text: "___", options: ["Час", "День", "Год"], answer: 0, hint: "تتكون من 60 دقيقة." },
-        { q: "أكمل: الساعة الثالثة", text: "Три ___", options: ["часа", "минуты", "секунды"], answer: 0, hint: "صيغة الجمع لكلمة ساعة." }
+        { q: "ماذا تعني؟", text: "Сейчас", options: ["غداً", "الآن", "أمس"], answer: 1, hint: "هذه اللحظة." },
+        { q: "كيف تقول 'ساعة'؟", text: "___", options: ["Час", "День", "Год"], answer: 0, hint: "60 دقيقة." },
+        { q: "أكمل: الساعة الثالثة", text: "Три ___", options: ["часа", "минуты", "секунды"], answer: 0, hint: "جمع ساعة." }
       ]
     },
     { id: "A1-3", path: "A1", index: 3, icon: "📅", title: "أيام الأسبوع (Дни недели)", 
       questions: [
-        { q: "ماذا يعني هذا اليوم؟", text: "Понедельник", options: ["الجمعة", "الاثنين", "الأحد"], answer: 1, hint: "أول يوم في أسبوع العمل." },
+        { q: "ماذا يعني؟", text: "Понедельник", options: ["الجمعة", "الاثنين", "الأحد"], answer: 1, hint: "أول يوم عمل." },
         { q: "كيف تقول 'الجمعة'؟", text: "___", options: ["Пятница", "Суббота", "Среда"], answer: 0, hint: "آخر أيام العمل." },
-        { q: "ماذا يعني هذا اليوم؟", text: "Воскресенье", options: ["السبت", "الأحد", "الثلاثاء"], answer: 1, hint: "عطلة نهاية الأسبوع." }
+        { q: "ماذا يعني؟", text: "Воскресенье", options: ["السبت", "الأحد", "الثلاثاء"], answer: 1, hint: "عطلة." }
       ]
     },
     { id: "A1-4", path: "A1", index: 4, icon: "☀️", title: "الطقس (Погода)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Солнце", options: ["مطر", "شمس", "ثلج"], answer: 1, hint: "مصدر الضوء والحرارة." },
-        { q: "كيف تقول 'بارد'؟", text: "___", options: ["Холодно", "Жарко", "Ветрено"], answer: 0, hint: "عكس الجو الحار." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Дождь", options: ["ثلج", "رياح", "مطر"], answer: 2, hint: "ينزل من السحاب." }
+        { q: "ماذا تعني؟", text: "Солнце", options: ["مطر", "شمس", "ثلج"], answer: 1, hint: "مصدر الضوء." },
+        { q: "كيف تقول 'بارد'؟", text: "___", options: ["Холодно", "Жарко", "Ветрено"], answer: 0, hint: "عكس حار." },
+        { q: "ماذا تعني؟", text: "Дождь", options: ["ثلج", "رياح", "مطر"], answer: 2, hint: "ينزل من السحاب." }
       ]
     },
     { id: "A1-5", path: "A1", index: 5, icon: "🚗", title: "المواصلات (Транспорт)", 
       questions: [
-        { q: "ماذا تعني هذه الكلمة؟", text: "Машина", options: ["طائرة", "سيارة", "قطار"], answer: 1, hint: "تسير على الطريق." },
-        { q: "كيف تقول 'قطار'؟", text: "___", options: ["Поезд", "Самолет", "Автобус"], answer: 0, hint: "يسير على قضبان حديدية." },
-        { q: "ماذا تعني هذه الكلمة؟", text: "Самолет", options: ["سفينة", "دراجة", "طائرة"], answer: 2, hint: "تطير في السماء." }
+        { q: "ماذا تعني؟", text: "Машина", options: ["طائرة", "سيارة", "قطار"], answer: 1, hint: "على الطريق." },
+        { q: "كيف تقول 'قطار'؟", text: "___", options: ["Поезд", "Самолет", "Автобус"], answer: 0, hint: "على قضبان." },
+        { q: "ماذا تعني؟", text: "Самолет", options: ["سفينة", "دراجة", "طائرة"], answer: 2, hint: "في السماء." }
       ]
     }
   ]
 };
 
-/* ================= STATE ================= */
 let currentLang = 'ar';
 let activeLevel = null;
 let questionsToAsk = [];
@@ -291,24 +244,17 @@ let isAnswered = false;
 let totalHints = 0;
 let mistakesList = [];
 let isReviewMode = false;
+let progress = JSON.parse(localStorage.getItem('hadi_prog_v5')) || {};
 
-let progress = JSON.parse(localStorage.getItem('hadi_academy_progress_final')) || {};
-
-/* ================= RENDER LOGIC ================= */
-function init() {
-  setLang(currentLang);
-  renderPaths();
-}
+function init() { setLang(currentLang); renderPaths(); }
 
 function renderPaths() {
   document.getElementById('homeScreen').style.display = 'block';
   document.getElementById('quizScreen').style.display = 'none';
   document.getElementById('resultsScreen').style.display = 'none';
-
   const ui = UI_TEXT[currentLang];
   document.getElementById('titleA0').textContent = ui.titleA0;
   document.getElementById('titleA1').textContent = ui.titleA1;
-  
   document.getElementById('levelsA0').innerHTML = '';
   document.getElementById('levelsA1').innerHTML = '';
 
@@ -320,7 +266,6 @@ function renderPaths() {
 
   const a1Unlocked = progress['A0-10'];
   document.getElementById('pathA1').style.display = a1Unlocked ? 'block' : 'none';
-  
   CURRICULUM.A1.forEach((lvl, idx) => {
     const isUnlocked = idx === 0 ? a1Unlocked : progress[CURRICULUM.A1[idx-1].id];
     const isDone = progress[lvl.id];
@@ -333,11 +278,8 @@ function createLevelNode(lvl, isUnlocked, isDone, ui) {
   div.className = `level-node ${isDone ? 'completed' : ''} ${!isUnlocked ? 'locked' : ''}`;
   div.innerHTML = `
     <div class="level-icon">${isDone ? '✓' : lvl.icon}</div>
-    <div class="level-info">
-      <h3>${lvl.index}: ${lvl.title}</h3>
-      <p>${!isUnlocked ? ui.locked : (isDone ? ui.review : ui.start)}</p>
-    </div>
-  `;
+    <div class="level-info"><h3>${lvl.index}: ${lvl.title}</h3>
+    <p>${!isUnlocked ? ui.locked : (isDone ? ui.review : ui.start)}</p></div>`;
   if(isUnlocked) div.onclick = () => startLevel(lvl);
   return div;
 }
@@ -345,28 +287,20 @@ function createLevelNode(lvl, isUnlocked, isDone, ui) {
 function startLevel(levelObj) {
   activeLevel = levelObj;
   questionsToAsk = [...levelObj.questions]; 
-  currentQIndex = 0;
-  totalHints = 0;
-  mistakesList = [];
-  isReviewMode = false;
-  
+  currentQIndex = 0; totalHints = 0; mistakesList = []; isReviewMode = false;
   document.getElementById('homeScreen').style.display = 'none';
   document.getElementById('resultsScreen').style.display = 'none';
   document.getElementById('quizScreen').style.display = 'flex';
-  
   renderQuestion();
 }
 
-/* ================= QUIZ LOGIC ================= */
 function renderQuestion() {
   const qData = questionsToAsk[currentQIndex];
   const ui = UI_TEXT[currentLang];
-
   document.getElementById('questionCounter').textContent = `${currentQIndex + 1} / ${questionsToAsk.length}`;
   document.getElementById('progressFill').style.width = `${(currentQIndex / questionsToAsk.length) * 100}%`;
   
   const speakIcon = `<button class="speak-btn" onclick="speakWord('${qData.text.replace(/___/g, '')}')">🔊</button>`;
-  
   document.getElementById('questionText').innerHTML = qData.q;
   document.getElementById('targetSentence').innerHTML = `${qData.text} ${speakIcon}`;
 
@@ -374,8 +308,7 @@ function renderQuestion() {
   optionsContainer.innerHTML = '';
   qData.options.forEach((opt, index) => {
     const btn = document.createElement('button');
-    btn.className = 'option';
-    btn.textContent = opt;
+    btn.className = 'option'; btn.textContent = opt;
     btn.onclick = () => selectOption(btn, index);
     optionsContainer.appendChild(btn);
   });
@@ -384,4 +317,88 @@ function renderQuestion() {
   document.getElementById('btnHint').style.display = 'flex';
   document.getElementById('btnCheck').style.display = 'none';
   document.getElementById('btnNext').style.display = 'none';
-  document.getElementById('hint
+  document.getElementById('hintTitle').textContent = ui.hintTitle;
+  document.getElementById('btnHint').textContent = ui.btnHint;
+  document.getElementById('btnCheck').textContent = ui.btnCheck;
+  document.getElementById('btnNext').textContent = ui.btnNext;
+  selectedOption = null; isAnswered = false;
+}
+
+function speakWord(word) {
+  const u = new SpeechSynthesisUtterance(word); u.lang = 'ru-RU'; window.speechSynthesis.speak(u);
+}
+
+function selectOption(btn, index) {
+  if (isAnswered) return;
+  document.querySelectorAll('.option').forEach(el => el.style.borderColor = 'var(--border)');
+  btn.style.borderColor = 'var(--primary)';
+  selectedOption = index;
+  document.getElementById('btnHint').style.display = 'none';
+  document.getElementById('btnCheck').style.display = 'flex';
+}
+
+function showHint() {
+  totalHints++;
+  document.getElementById('hintText').textContent = questionsToAsk[currentQIndex].hint;
+  document.getElementById('hintBox').classList.add('show');
+}
+
+function checkAnswer() {
+  if (selectedOption === null) return;
+  isAnswered = true;
+  const qData = questionsToAsk[currentQIndex];
+  document.querySelectorAll('.option').forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === qData.answer) btn.classList.add('correct');
+    else if (idx === selectedOption) btn.classList.add('wrong');
+  });
+  if (selectedOption !== qData.answer && !isReviewMode) mistakesList.push(qData);
+  document.getElementById('btnCheck').style.display = 'none';
+  document.getElementById('btnNext').style.display = 'flex';
+}
+
+function nextQuestion() {
+  currentQIndex++;
+  if (currentQIndex < questionsToAsk.length) renderQuestion();
+  else showResults();
+}
+
+function showResults() {
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultsScreen').style.display = 'block';
+  const ui = UI_TEXT[currentLang];
+  const isPerfect = mistakesList.length === 0;
+  if(isReviewMode || isPerfect) { progress[activeLevel.id] = true; localStorage.setItem('hadi_prog_v5', JSON.stringify(progress)); }
+
+  document.getElementById('resIcon').textContent = isPerfect ? '🏆' : '📝';
+  document.getElementById('resTitle').textContent = isPerfect ? ui.perfect : "Результаты";
+  document.getElementById('statTotal').textContent = questionsToAsk.length;
+  document.getElementById('statHints').textContent = totalHints;
+  document.getElementById('statTotalLabel').textContent = ui.totalLabel;
+  document.getElementById('statHintsLabel').textContent = ui.hintsLabel;
+
+  if (!isPerfect && !isReviewMode) {
+    document.getElementById('mistakeBox').style.display = 'block';
+    document.getElementById('mistakeText').textContent = ui.mistakes;
+    document.getElementById('btnRetryMistakes').style.display = 'flex';
+    document.getElementById('btnRetryMistakes').textContent = `${ui.retryMistakes} (${mistakesList.length})`;
+    document.getElementById('btnNextLevel').style.display = 'none';
+  } else {
+    document.getElementById('mistakeBox').style.display = 'none';
+    document.getElementById('btnRetryMistakes').style.display = 'none';
+    document.getElementById('btnNextLevel').style.display = 'flex';
+    document.getElementById('btnNextLevel').textContent = ui.nextLevel;
+  }
+}
+
+function startMistakesReview() {
+  questionsToAsk = [...mistakesList]; mistakesList = []; currentQIndex = 0; isReviewMode = true; totalHints = 0;
+  document.getElementById('resultsScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'flex';
+  renderQuestion();
+}
+
+function goToNextLevel() {
+  const path = activeLevel.path, nextIdx = activeLevel.index; 
+  let nextLevel = null;
+  if (path === 'A0' && nextIdx < 10) nextLevel = C
